@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
       { source: "/curriculo-europeu/pro", destination: "/curriculo-europeu/pro.html" },
       { source: "/cv-pro-ba56bcbef8", destination: "/cv-pro-ba56bcbef8/index.html" },
       { source: "/caderno-inclusao", destination: "/caderno-inclusao/index.html" },
+      { source: "/kit-escolar", destination: "/kit-escolar/index.html" },
       { source: "/amigurumi", destination: "/amigurumi/index.html" },
       { source: "/amigurumi/oferta-especial", destination: "/amigurumi/oferta-especial.html" },
       { source: "/amigurumi/ultima-chance", destination: "/amigurumi/ultima-chance.html" },
