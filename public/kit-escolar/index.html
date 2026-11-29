@@ -19,9 +19,10 @@
   .timer b{font-variant-numeric:tabular-nums;color:#FFC93C;font-size:1.05rem;letter-spacing:.5px}
   @keyframes blink{0%{box-shadow:0 0 0 0 rgba(255,201,60,.7)}70%{box-shadow:0 0 0 9px rgba(255,201,60,0)}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
   img{display:block;width:100%;height:auto}
-  #checkout{padding:24px 12px 0}
-  #checkout-frame{border-radius:16px;box-shadow:0 4px 18px rgba(29,42,92,.08);overflow:hidden}
-  #checkout-frame{display:block;width:100%;height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:560px;border:0;background:#fff}
+  #checkout{padding:22px 16px 30px;text-align:center}
+  .cta{display:block;background:#1f8a3b;color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none;padding:18px 12px;border-radius:14px;box-shadow:0 5px 0 #146b2b;animation:pulse 1.6s infinite}
+  .cta-sub{margin-top:12px;font-size:.85rem;color:#4a5578;line-height:1.6}
+  @keyframes pulse{50%{transform:scale(1.03)}}
   footer{text-align:center;font-size:.75rem;color:#8a90a8;padding:20px}
 </style>
 <!-- UTMify pixel -->
@@ -39,14 +40,14 @@
   <img src="/kit-escolar/pagina.webp?v=2" width="819" height="2624" alt="Kit Escolar 2027 Personalizado e depoimentos de clientes" fetchpriority="high">
 
   <section id="checkout">
-    <p style="text-align:center;padding:0 8px 10px;font-size:.85rem;color:#4a5578">Pagamento seguro abaixo · <a id="abrir-checkout" href="https://app.zuptos.com.br/checkout/32660fea7d895daa" style="color:#1d2a5c;font-weight:700">abrir em tela cheia</a></p>
-    <!-- Checkout embutido: troque o src pelo link do checkout -->
-    <iframe id="checkout-frame" src="https://app.zuptos.com.br/checkout/32660fea7d895daa" title="Pagamento" allow="payment"></iframe>
+    <a class="cta" id="abrir-checkout" href="https://app.zuptos.com.br/checkout/32660fea7d895daa">QUERO MEU KIT ESCOLAR 2027</a>
+    <p class="cta-sub">📲 Receba na hora no seu WhatsApp e e-mail<br>🔒 Pagamento seguro · Pix ou cartão</p>
   </section>
 
 
-<script>(function(){var q=location.search;if(!q)return;var f=document.getElementById('checkout-frame'),a=document.querySelector('a[href^="https://app.zuptos.com.br"]');[f&&['src',f],a&&['href',a]].forEach(function(x){if(!x)return;var u=x[1].getAttribute(x[0]);x[1].setAttribute(x[0],u+(u.indexOf('?')<0?'?':'&')+q.slice(1));});})();</script>
+<script>(function(){var q=location.search;if(!q)return;var f=null,a=document.querySelector('a[href^="https://app.zuptos.com.br"]');[f&&['src',f],a&&['href',a]].forEach(function(x){if(!x)return;var u=x[1].getAttribute(x[0]);x[1].setAttribute(x[0],u+(u.indexOf('?')<0?'?':'&')+q.slice(1));});})();</script>
   <footer>© 2026 Nexo Point · Produto digital, nenhum item físico é enviado.</footer>
 </main>
+<script>document.getElementById("abrir-checkout").addEventListener("click",function(){window.clarity&&clarity("event","clique_comprar")});</script>
 </body>
 </html>
