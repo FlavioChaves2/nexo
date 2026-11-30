@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Escolar 2027 Personalizado</title>
+<link rel="icon" type="image/svg+xml" href="/kit-escolar/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/kit-escolar/favicon-32.png">
+<link rel="apple-touch-icon" href="/kit-escolar/apple-touch-icon.png">
+<meta name="description" content="+300 etiquetas e capas editáveis. Digite o nome do seu filho no celular e imprima em casa.">
+<meta property="og:title" content="Kit Escolar 2027 Personalizado">
+<meta property="og:image" content="https://nexopoint.com.br/kit-escolar-v3/img/01-hero.webp">
+<link rel="preconnect" href="https://cdn.utmify.com.br">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1d2a5c;--amarelo:#FFC93C;--verde:#1f9d48;--verde2:#157a37;--rosa:#e2456a;--creme:#fdf6e9;--cinza:#5b6485}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#efe6d3;font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--azul);-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;background:var(--creme);overflow:hidden}
+h1,h2,.num{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.12}
+h1{font-size:2rem}
+h2{font-size:1.65rem;text-align:center}
+p{line-height:1.55}
+.mark{background:linear-gradient(transparent 55%,var(--amarelo) 55%);padding:0 3px}
+.red{color:var(--rosa)}
+.sec{padding:34px 20px}
+.sec.azul{background:var(--azul);color:#fff}
+.sec.amarelo{background:#FFF1C7}
+.sec.branco{background:#fff}
+.sub{text-align:center;color:var(--cinza);margin-top:10px;font-size:1.02rem}
+.azul .sub{color:#c9d1f2}
+/* imagens (você troca pelos arquivos do ChatGPT) */
+.img{display:block;width:100%;height:auto;border-radius:18px;margin:18px 0 0;box-shadow:0 6px 22px rgba(29,42,92,.12);background:#fff}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;border:3px dashed #c9b98f;border-radius:18px;background:#fffaf0;color:#9a8a5e;font-weight:700;font-size:.85rem;padding:16px;margin-top:18px}
+/* barra topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--rosa);color:#fff;text-align:center;font-weight:800;font-size:.85rem;padding:9px 10px;letter-spacing:.2px}
+/* hero */
+.hero{padding:26px 20px 30px;text-align:center;background:radial-gradient(circle at 50% 0,#fff6d8 0,var(--creme) 70%)}
+.hero p.lead{margin-top:12px;font-size:1.08rem;color:var(--cinza)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+.chips span{background:#fff;border:2px solid var(--azul);border-radius:99px;padding:6px 12px;font-weight:800;font-size:.8rem}
+/* botão */
+.btn{display:block;text-align:center;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;padding:18px 14px;border-radius:16px;box-shadow:0 6px 0 var(--verde2);margin-top:22px;animation:pulse 1.8s infinite;letter-spacing:.3px}
+.btn small{display:block;font-weight:700;font-size:.78rem;opacity:.9;margin-top:3px}
+@keyframes pulse{50%{transform:scale(1.035)}}
+.seguro{text-align:center;font-size:.8rem;color:var(--cinza);margin-top:12px}
+/* listas */
+.lista{list-style:none;margin-top:18px}
+.lista li{background:#fff;border-radius:14px;padding:13px 14px 13px 48px;margin-bottom:10px;position:relative;font-weight:700;line-height:1.35;box-shadow:0 2px 10px rgba(29,42,92,.06)}
+.lista li:before{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff}
+.lista.x li:before{content:"✕";background:var(--rosa)}
+.lista.ok li:before{content:"✓";background:var(--verde)}
+.boa{margin-top:18px;background:var(--verde);color:#fff;border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.grid2 div{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;font-weight:800;font-size:.92rem;box-shadow:0 2px 10px rgba(29,42,92,.06)}
+.grid2 .e{font-size:1.6rem;display:block;margin-bottom:4px}
+/* temas */
+.temas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.temas figure{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(29,42,92,.08)}
+.temas img,.temas .ph{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;margin:0;border-radius:0}
+.temas figcaption{padding:9px;text-align:center;font-weight:800;font-size:.9rem}
+/* passos */
+.passos{margin-top:20px;display:grid;gap:12px}
+.passo{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px;color:var(--azul)}
+.passo .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--amarelo);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.passo b{display:block;font-size:1.02rem}
+.passo span{font-size:.9rem;color:var(--cinza)}
+/* cards */
+.cards{display:grid;gap:12px;margin-top:20px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(29,42,92,.06)}
+.card b{display:block;font-size:1.05rem;margin-bottom:4px}
+.card p{font-size:.95rem;color:var(--cinza)}
+.bonus{display:grid;gap:12px;margin-top:18px}
+.bonus .card{border:2px dashed var(--amarelo);display:flex;gap:12px;align-items:center}
+.bonus .tag{flex:none;background:var(--rosa);color:#fff;font-weight:800;font-size:.7rem;border-radius:8px;padding:5px 8px}
+/* oferta */
+.oferta{background:#fff;border-radius:22px;padding:24px 18px;text-align:center;box-shadow:0 10px 30px rgba(29,42,92,.15);border:3px solid var(--amarelo);margin-top:6px}
+.oferta .rot{display:inline-block;background:var(--rosa);color:#fff;font-weight:800;border-radius:99px;padding:6px 14px;font-size:.8rem}
+.oferta ul{list-style:none;text-align:left;margin:16px 0;font-weight:700;font-size:.95rem}
+.oferta li{padding:6px 0;border-bottom:1px dashed #eee}
+.oferta li:before{content:"✓ ";color:var(--verde);font-weight:900}
+.oferta .por{color:var(--cinza);font-weight:700;margin-top:8px}
+.oferta .preco{font-family:"Baloo 2",sans-serif;font-size:3.6rem;color:var(--verde);line-height:1}
+.oferta .eco{display:inline-block;margin-top:8px;background:#EAF6EE;color:var(--verde2);font-weight:800;font-size:.85rem;border-radius:99px;padding:6px 12px}
+.garantia{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:16px;margin-top:18px}
+.garantia .selo{flex:none;width:70px;height:70px;border-radius:50%;background:var(--azul);color:var(--amarelo);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Baloo 2";font-size:1.7rem;line-height:.9}
+.garantia .selo small{font-size:.6rem;color:#fff;font-family:Nunito}
+.garantia p{font-size:.93rem}
+/* opções */
+.ops{display:grid;gap:12px;margin-top:18px}
+.op{border-radius:16px;padding:16px}
+.op .t{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+.op b{display:block;font-size:1.1rem;margin:4px 0}
+.op.a{background:#fde8ec}.op.b{background:#e3f5e9}
+.ou{text-align:center;font-weight:800;color:var(--cinza)}
+/* faq */
+details{background:#fff;border-radius:14px;margin-top:10px;padding:14px 16px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.3rem;line-height:1;color:var(--rosa)}
+details[open] summary:after{content:"–"}
+details p{margin-top:8px;font-size:.95rem;color:var(--cinza)}
+footer{text-align:center;font-size:.75rem;color:#8a90a8;padding:24px 20px 90px}
+/* botão fixo */
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(253,246,233,.96);box-shadow:0 -4px 16px rgba(0,0,0,.08);transform:translateY(120%);transition:transform .3s}
+.fixo.on{transform:none}
+.fixo a{display:block;max-width:452px;margin:0 auto;text-align:center;background:var(--verde);color:#fff;font-weight:800;text-decoration:none;padding:14px;border-radius:14px;box-shadow:0 4px 0 var(--verde2)}
+</style>
+<!-- UTMify pixel -->
+<script>window.pixelId="6b0c44237f5efbd090afb652";var u=document.createElement("script");u.src="https://cdn.utmify.com.br/scripts/pixel/pixel.js";u.async=true;u.defer=true;document.head.appendChild(u);</script>
+<!-- UTMify UTMs -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<!-- Microsoft Clarity -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zgc2a7tshy");clarity("set","pagina","kit-escolar-v3");</script>
+</head>
+<body>
+<main>
+<div class="topo">🎒 Oferta de volta às aulas 2027 · acesso na hora</div>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <h1>Chega de material <span class="red">sem nome</span> voltando <span class="mark">trocado</span> da escola!</h1>
+  <p class="lead">Baixe agora <b>+300 etiquetas e capas de caderno</b> e identifique todo o material do seu filho em poucos minutos.</p>
+  <div class="chips"><span>✏️ Editável no Canva grátis</span><span>📱 Pelo celular</span><span>🖨️ Imprime em casa</span></div>
+  <img class="img" src="/kit-escolar-v3/img/01-hero.webp" width="1080" height="1080" alt="Antes e depois: material sem nome x material com etiquetas personalizadas" fetchpriority="high">
+  <a class="btn cta" href="#oferta">QUERO IDENTIFICAR TUDO<small>por apenas R$ 9,90</small></a>
+</section>
+
+<!-- 2. DOR -->
+<section class="sec branco">
+  <h2>A volta às aulas está chegando...</h2>
+  <p class="sub">Você compra caderno, estojo, garrafinha e lancheira. Deixa tudo bonito e organizado...</p>
+  <p class="sub" style="color:var(--azul);font-weight:800">Até lembrar que ainda falta colocar o nome em tudo. E aí acontece isso:</p>
+  <ul class="lista x">
+    <li>Material trocado na escola</li>
+    <li>Garrafinhas e estojos iguais se confundindo na sala</li>
+    <li>Lápis, borracha e apontador sumindo na primeira semana</li>
+    <li>Você comprando de novo o que só precisava ter nome</li>
+  </ul>
+  <img class="img" src="/kit-escolar-v3/img/02-dor.webp" width="1080" height="1080" alt="Mesa da sala com garrafinhas e estojos iguais misturados" loading="lazy">
+  <div class="boa">A boa notícia? Tudo fica mais fácil quando cada coisa sai de casa com o nome do seu filho. 💛</div>
+  <div class="grid2">
+    <div><span class="e">🔁</span>Menos material trocado</div>
+    <div><span class="e">🔎</span>Menos itens perdidos</div>
+    <div><span class="e">🗂️</span>Mais organização</div>
+    <div><span class="e">🏷️</span>Tudo identificado</div>
+  </div>
+</section>
+
+<!-- 3. PRODUTO -->
+<section class="sec amarelo">
+  <h2>Foi pra isso que criamos o <span class="red">Kit Escolar 2027</span></h2>
+  <p class="sub"><b>+300 etiquetas e capas</b> editáveis no Canva gratuito, em 4 temas que as crianças amam. A parte difícil já está pronta: você só troca o nome.</p>
+  <img class="img" src="/kit-escolar-v3/img/03-kit.webp" width="1080" height="1080" alt="Kit completo: etiquetas, capas de caderno, tags de mochila" loading="lazy">
+  <div class="temas">
+    <figure><img src="/kit-escolar-v3/img/04-dino.webp" width="600" height="600" alt="Tema Dinossauro" loading="lazy"><figcaption>🦖 Dinossauro</figcaption></figure>
+    <figure><img src="/kit-escolar-v3/img/05-princesa.webp" width="600" height="600" alt="Tema Princesa" loading="lazy"><figcaption>👑 Princesa</figcaption></figure>
+    <figure><img src="/kit-escolar-v3/img/06-futebol.webp" width="600" height="600" alt="Tema Futebol" loading="lazy"><figcaption>⚽ Futebol</figcaption></figure>
+    <figure><img src="/kit-escolar-v3/img/07-espaco.webp" width="600" height="600" alt="Tema Espaço" loading="lazy"><figcaption>🚀 Espaço</figcaption></figure>
+  </div>
+  <ul class="lista ok">
+    <li>Etiquetas de caderno e livro</li>
+    <li>Etiquetas de lápis (é só enrolar e colar)</li>
+    <li>Etiquetas redondas de garrafinha, estojo e lancheira</li>
+    <li>Capas de caderno por matéria</li>
+    <li>Tags de mochila</li>
+  </ul>
+</section>
+
+<!-- 4. PASSOS -->
+<section class="sec azul">
+  <h2>Do arquivo à etiqueta pronta em <span style="color:var(--amarelo)">5 minutos</span></h2>
+  <p class="sub">Esses são os 4 passos:</p>
+  <div class="passos">
+    <div class="passo"><div class="num">1</div><div><b>Escolha o tema</b><span>Dinossauro, princesa, futebol ou espaço</span></div></div>
+    <div class="passo"><div class="num">2</div><div><b>Digite o nome</b><span>No Canva grátis, pelo celular mesmo</span></div></div>
+    <div class="passo"><div class="num">3</div><div><b>Imprima em casa</b><span>Em papel adesivo, na impressora comum</span></div></div>
+    <div class="passo"><div class="num">4</div><div><b>Recorte e cole</b><span>Com tesoura. Não precisa de máquina</span></div></div>
+  </div>
+  <img class="img" src="/kit-escolar-v3/img/08-celular.webp" width="1080" height="1080" alt="Mão segurando celular editando o nome no Canva" loading="lazy">
+</section>
+
+<!-- 5. MELHOR PARTE -->
+<section class="sec">
+  <h2>E sabe qual é a melhor parte?</h2>
+  <div class="cards">
+    <div class="card"><b>🎨 Artes lindas e diferentes</b><p>Nada daquela etiqueta sem graça de papelaria. Tem a cara do seu filho.</p></div>
+    <div class="card"><b>📱 Fácil e rápido de editar</b><p>Pelo celular, computador ou notebook, no Canva gratuito.</p></div>
+    <div class="card"><b>🤷‍♀️ Não entende de design?</b><p>Ainda bem que você não precisa! É só colocar o nome. E vem um guia mostrando onde tocar.</p></div>
+    <div class="card"><b>♾️ Compre uma vez, use sempre</b><p>Serve para 2027, para os próximos anos e para os irmãos também.</p></div>
+  </div>
+  <h2 style="margin-top:30px">E ainda leva <span class="red">3 bônus</span></h2>
+  <div class="bonus">
+    <div class="card"><span class="tag">BÔNUS 1</span><div><b>Calendário Escolar 2027</b><p>Pra pendurar na geladeira e não perder nenhuma data.</p></div></div>
+    <div class="card"><span class="tag">BÔNUS 2</span><div><b>Placa do 1º Dia de Aula</b><p>Pra aquela foto que você vai guardar pra sempre.</p></div></div>
+    <div class="card"><span class="tag">BÔNUS 3</span><div><b>Etiquetas de Lancheira</b><p>Pra marmita e potinhos não voltarem trocados.</p></div></div>
+  </div>
+  <img class="img" src="/kit-escolar-v3/img/09-bonus.webp" width="1080" height="1080" alt="Bônus: calendário 2027, placa do 1º dia e etiquetas de lancheira" loading="lazy">
+</section>
+
+<!-- 6. PROVA SOCIAL -->
+<section class="sec branco">
+  <h2>O que as mães estão dizendo</h2>
+  <img class="img" src="/kit-escolar-v3/img/10-depoimentos.webp" width="1080" height="1350" alt="Depoimentos de clientes" loading="lazy">
+</section>
+
+<!-- 7. PRA QUEM -->
+<section class="sec amarelo">
+  <h2>É o kit perfeito pra quem</h2>
+  <ul class="lista ok">
+    <li>Ama ver tudo bonito, organizado e com a cara do filho</li>
+    <li>Não quer ver material caro sumindo por falta de nome</li>
+    <li>Já cansou de garrafinha e estojo voltando trocados</li>
+    <li>Não quer pagar caro em etiqueta pronta</li>
+  </ul>
+  <p class="sub" style="color:var(--azul);font-weight:800;margin-top:18px">É o fim da etiqueta sem graça e do material sem identificação!</p>
+</section>
+
+<!-- 8. OFERTA -->
+<section class="sec" id="oferta">
+  <div class="oferta">
+    <span class="rot">⏰ Oferta de volta às aulas</span>
+    <ul>
+      <li>+300 etiquetas e capas editáveis</li>
+      <li>4 temas: dino, princesa, futebol e espaço</li>
+      <li>Tags de mochila e capas por matéria</li>
+      <li>3 bônus: calendário, placa e lancheira</li>
+      <li>Guia rápido de como editar</li>
+      <li>Acesso na hora, no e-mail e WhatsApp</li>
+    </ul>
+    <p class="por">Tudo isso por apenas</p>
+    <div class="preco">R$ 9,90</div>
+    <span class="eco">menos de R$ 0,04 por etiqueta</span>
+    <a class="btn cta" href="https://app.zuptos.com.br/checkout/32660fea7d895daa">QUERO MEU KIT AGORA<small>pagamento único · Pix ou cartão</small></a>
+    <p class="seguro">🔒 Compra 100% segura</p>
+  </div>
+  <div class="garantia"><div class="selo">7<small>DIAS</small></div><p><b>Garantia de 7 dias.</b> Se não gostar, é só pedir e devolvemos 100% do seu dinheiro. Sem perguntas.</p></div>
+</section>
+
+<!-- 9. COMO RECEBE -->
+<section class="sec branco">
+  <h2>"Como eu recebo?" É assim:</h2>
+  <div class="passos">
+    <div class="passo" style="background:var(--creme)"><div class="num">1</div><div><b>Pague no Pix ou cartão</b><span>Aprovação na hora</span></div></div>
+    <div class="passo" style="background:var(--creme)"><div class="num">2</div><div><b>Abra seu e-mail</b><span>O acesso chega na hora</span></div></div>
+    <div class="passo" style="background:var(--creme)"><div class="num">3</div><div><b>Troque o nome e imprima</b><span>Pronto, tudo identificado!</span></div></div>
+  </div>
+</section>
+
+<!-- 10. 2 OPÇÕES -->
+<section class="sec">
+  <h2>Agora você tem 2 opções</h2>
+  <div class="ops">
+    <div class="op a"><span class="t">Opção 1</span><b>Mandar o material sem nome</b><p>E torcer pra garrafinha, estojo, lápis e caderno voltarem pra casa.</p></div>
+    <div class="ou">OU</div>
+    <div class="op b"><span class="t">Opção 2</span><b>Identificar tudo e ficar tranquila</b><p>De um jeito bonito, rápido e por menos que o preço de um lápis.</p></div>
+  </div>
+  <a class="btn cta" href="https://app.zuptos.com.br/checkout/32660fea7d895daa">ESCOLHO A OPÇÃO 2<small>R$ 9,90 · acesso na hora</small></a>
+</section>
+
+<!-- 11. FAQ -->
+<section class="sec branco">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Preciso saber mexer no Canva?</summary><p>Não. Os modelos já estão prontos. Você só troca o nome, a turma e a matéria.</p></details>
+  <details><summary>Preciso pagar o Canva?</summary><p>Não. Funciona no Canva gratuito.</p></details>
+  <details><summary>Consigo editar pelo celular?</summary><p>Sim. Pelo celular, computador ou notebook.</p></details>
+  <details><summary>Posso imprimir em impressora comum?</summary><p>Sim. Use papel adesivo A4 na sua impressora ou em qualquer papelaria.</p></details>
+  <details><summary>Preciso de máquina de corte?</summary><p>Não. Dá pra recortar com tesoura.</p></details>
+  <details><summary>Em quanto tempo recebo?</summary><p>Na hora. Assim que o pagamento é aprovado, o acesso chega no seu e-mail.</p></details>
+  <details><summary>Posso usar nos próximos anos?</summary><p>Sim. Compra uma vez e usa sempre que precisar, inclusive para os irmãos.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir e devolvemos 100% do valor.</p></details>
+  <a class="btn cta" href="https://app.zuptos.com.br/checkout/32660fea7d895daa">QUERO MEU KIT POR R$ 9,90</a>
+</section>
+
+<footer>© 2026 Nexo Point · Produto digital, nenhum item físico é enviado.</footer>
+</main>
+<div class="fixo" id="fixo"><a class="cta" href="https://app.zuptos.com.br/checkout/32660fea7d895daa">QUERO MEU KIT · R$ 9,90</a></div>
+
+<script>
+// imagem ainda não enviada -> mostra espaço reservado
+document.querySelectorAll('main img').forEach(function(i){function f(){var d=document.createElement('div');d.className='ph';d.style.aspectRatio=i.getAttribute('width')+'/'+i.getAttribute('height');d.textContent='Imagem: '+i.getAttribute('src').split('/').pop();i.replaceWith(d)}if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f)});
+// UTMs vão junto para o checkout
+(function(){var q=location.search;if(!q)return;document.querySelectorAll('a[href^="https://app.zuptos.com.br"]').forEach(function(a){var u=a.getAttribute('href');a.setAttribute('href',u+(u.indexOf('?')<0?'?':'&')+q.slice(1))})})();
+// Clarity: clique no botão
+document.querySelectorAll('.cta').forEach(function(a){a.addEventListener('click',function(){window.clarity&&clarity('event',a.getAttribute('href').charAt(0)=='#'?'clique_ver_oferta':'clique_comprar')})});
+// botão fixo aparece depois do topo e some na oferta
+(function(){var f=document.getElementById('fixo'),o=document.getElementById('oferta');function s(){var r=o.getBoundingClientRect(),vis=r.top<innerHeight&&r.bottom>0;f.classList.toggle('on',scrollY>600&&!vis)}addEventListener('scroll',s,{passive:true});s()})();
+</script>
+</body>
+</html>
