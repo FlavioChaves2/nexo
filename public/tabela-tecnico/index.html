@@ -119,12 +119,11 @@ footer a{color:inherit}
 .val{display:inline-block;margin-top:12px;background:var(--lime);color:var(--navy);font-weight:900;border-radius:999px;padding:6px 16px;font-size:14.5px;font-family:Montserrat,sans-serif}
 .wa{color:#25D366;font-weight:800}
 </style>
-<!-- Meta Pixel "Tabela Precos 2027" (2107893009858999). Quando a UTMify desta oferta estiver configurada, trocar por ela (não deixar os dois, senão duplica). -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2107893009858999');fbq('track','PageView');</script><!-- UTMify desta oferta: cole aqui o pixel PRÓPRIO da oferta (painel UTMify > Pixel). Não usar o da Ceia.
+<!-- UTMify: repassa as UTMs para o checkout (mesmo script do painel, sem a ofuscação) -->
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
-<script>window.pixelId = "COLE_AQUI";</script>
+<!-- Pixel da UTMify desta oferta: dispara o pixel Meta "Tabela Precos 2027" com deduplicação. Não recolocar o fbq. -->
+<script>window.pixelId = "6b0e1d74a26faf55bc339e32";</script>
 <script src="https://cdn.utmify.com.br/scripts/pixel/pixel.js" async defer></script>
--->
 </head>
 <body>
 
@@ -325,7 +324,7 @@ footer a{color:inherit}
 var CHECKOUT = { basico: "", completo: "" };
 (function(){
   function withUtm(base){try{var u=new URL(base),q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(function(p){var v=q.get(p);if(v)u.searchParams.set(p,v)});return u.toString()}catch(e){return base}}
-  [].forEach.call(document.querySelectorAll(".buy"),function(b){b.addEventListener("click",function(){try{fbq("track","InitiateCheckout",{value:b.getAttribute("data-plan")=="completo"?27.9:17.9,currency:"BRL"})}catch(e){}})});
+  
   [].forEach.call(document.querySelectorAll(".buy"),function(b){var url=CHECKOUT[b.getAttribute("data-plan")];if(url)b.href=withUtm(url)});
   try{var tr=document.getElementById("track"),n=tr.children.length,dw=document.getElementById("dots"),ix=0;
     for(var k=0;k<n;k++){var d=document.createElement("i");d.dataset.i=k;d.onclick=function(){go(+this.dataset.i)};dw.appendChild(d)}
