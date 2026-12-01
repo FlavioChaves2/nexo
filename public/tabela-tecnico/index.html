@@ -247,7 +247,7 @@ footer a{color:inherit}
     <div class="pv">R$ 17,90</div>
     <p class="inst">ou 2x de R$ 9,42 no cartão</p>
     <p class="rcv">Receba direto no seu <span class="wa">WhatsApp</span> e e-mail</p>
-    <a class="btn buy" data-plan="basico" href="#planos">Quero aproveitar</a>
+    <a class="btn buy" data-plan="basico" href="https://app.zuptos.com.br/checkout/448aadb3dfff3ed5">Quero aproveitar</a>
   </div>
 
   <div class="plan best">
@@ -270,7 +270,7 @@ footer a{color:inherit}
     <div class="pv">R$ 27,90</div>
     <p class="inst">ou 3x de R$ 9,96 no cartão</p>
     <p class="rcv">Receba direto no seu <span class="wa">WhatsApp</span> e e-mail</p>
-    <a class="btn buy" data-plan="completo" href="#planos">Quero aproveitar</a>
+    <a class="btn buy" data-plan="completo" href="https://app.zuptos.com.br/checkout/980d8c423310824e">Quero aproveitar</a>
   </div>
 </div></section>
 
@@ -321,7 +321,7 @@ footer a{color:inherit}
 
 <script>
 // Links de checkout da Zuptos (um por plano). Enquanto estiverem vazios, os botões levam para os planos.
-var CHECKOUT = { basico: "", completo: "" };
+var CHECKOUT = { basico: "https://app.zuptos.com.br/checkout/448aadb3dfff3ed5", completo: "https://app.zuptos.com.br/checkout/980d8c423310824e" };
 (function(){
   function withUtm(base){try{var u=new URL(base),q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(function(p){var v=q.get(p);if(v)u.searchParams.set(p,v)});return u.toString()}catch(e){return base}}
   
