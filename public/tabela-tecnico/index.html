@@ -253,5 +253,39 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 var f=e.target.closest&&e.target.closest('.faq-item');if(f)ev('abriu_faq')},true);
 if('IntersectionObserver' in window){[['bonus-grid','viu_bonus'],['pricing','viu_planos'],['faq','viu_faq']].forEach(function(x){var el=document.getElementById(x[0]);if(!el)return;var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev(x[1]);o.disconnect()}},{threshold:.3});o.observe(el)})}})();
 </script>
+<script>
+/* Pixel Meta: eventos de comportamento para públicos qualificados (cada um dispara 1x por visita) */
+(function(){
+var sent={},t0=Date.now(),act=0,last=Date.now(),scroll=0;
+function px(type,name,p,tries){tries=tries||0;
+ if(sent[name])return;
+ if(window.fbq&&window.fbq.loaded!==false&&typeof fbq==='function'){sent[name]=1;try{fbq(type,name,p||{})}catch(e){}}
+ else if(tries<40)setTimeout(function(){px(type,name,p,tries+1)},500);}
+var base={content_name:'Tabela de Precos 2027',content_category:'tabela-tecnico',currency:'BRL'};
+function mix(o){var r={};for(var k in base)r[k]=base[k];for(var k2 in o)r[k2]=o[k2];return r}
+function qualif(){if(scroll>=50&&act>=30000)px('trackCustom','VisitanteQualificado',mix({}))}
+// rolagem
+document.addEventListener('scroll',function(){var h=document.documentElement,b=document.body;var top=Math.max(h.scrollTop,b.scrollTop,window.scrollY||0),sh=Math.max(h.scrollHeight,b.scrollHeight);var pc=(top+innerHeight)/sh*100;
+ if(pc>scroll)scroll=pc; if(scroll>=25)px('trackCustom','Leu25',mix({}));
+ if(scroll>=50)px('trackCustom','Leu50',mix({})); if(scroll>=90)px('trackCustom','Leu90',mix({})); qualif();},{passive:true,capture:true});
+// tempo ativo (só conta com a aba visível)
+setInterval(function(){if(document.visibilityState==='visible'){act+=1000;
+ if(act>=30000)px('trackCustom','Tempo30s',mix({})); if(act>=60000)px('trackCustom','Tempo60s',mix({})); qualif();}},1000);
+// seções vistas
+if('IntersectionObserver' in window){
+ var map=[['pricing',function(){px('track','ViewContent',mix({value:27.90,content_type:'product'}));px('trackCustom','ViuPlanos',mix({value:27.90}))}],
+          ['bonus-grid',function(){px('trackCustom','ViuBonus',mix({}))}],
+          ['faq',function(){px('trackCustom','ViuFAQ',mix({}))}]];
+ map.forEach(function(m){var el=document.getElementById(m[0]);if(!el)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m[1]();io.disconnect()}})},{threshold:0.25});io.observe(el)});}
+// cliques
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.buy,.buy,[data-plan]');
+ if(b){var pl=b.getAttribute('data-plan')||'topo';var v=pl==='basico'?17.90:27.90;
+  px('trackCustom','CliqueComprar',mix({plano:pl,value:v}));
+  if(pl!=='topo')px('trackCustom','CliquePlano_'+pl,mix({value:v}));}
+ if(e.target.closest&&e.target.closest('.faq-item'))px('trackCustom','AbriuFAQ',mix({}));
+ if(e.target.closest&&e.target.closest('a[href="#pricing"]'))px('trackCustom','CliqueVerPlanos',mix({}));},true);
+})();
+</script>
 </body>
 </html>
