@@ -203,7 +203,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
 <script>
 // Links de checkout da Zuptos (um por plano)
-var CHECKOUT = { basico: "https://app.zuptos.com.br/checkout/448aadb3dfff3ed5", completo: "https://app.zuptos.com.br/checkout/980d8c423310824e" };
+var CHECKOUT = { oferta: "", basico: "https://app.zuptos.com.br/checkout/448aadb3dfff3ed5", completo: "https://app.zuptos.com.br/checkout/980d8c423310824e" };
 (function(){
   var CK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ';
   var P='<path d="M20 6 9 17l-5-5"></path></svg>';
@@ -285,6 +285,33 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(pl!=='topo')px('trackCustom','CliquePlano_'+pl,mix({value:v}));}
  if(e.target.closest&&e.target.closest('.faq-item'))px('trackCustom','AbriuFAQ',mix({}));
  if(e.target.closest&&e.target.closest('a[href="#pricing"]'))px('trackCustom','CliqueVerPlanos',mix({}));},true);
+})();
+</script>
+<!-- Oferta: quem clica no básico vê o completo com desconto -->
+<div id="upx" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:16px">
+ <div style="background:#0d1b33;border:2px solid #86ef48;border-radius:20px;max-width:420px;width:100%;padding:22px 20px;text-align:center;color:#fff;font-family:inherit;position:relative">
+  <button type="button" id="upx-x" aria-label="Fechar" style="position:absolute;top:8px;right:12px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer">&times;</button>
+  <div style="font-weight:800;font-size:14px;letter-spacing:.5px;color:#ff7a00">ESPERA! OFERTA SÓ AGORA</div>
+  <div style="font-weight:800;font-size:23px;line-height:1.15;margin:8px 0 10px">Leve o <span style="color:#86ef48">Plano Completo</span> com os 4 bônus por só mais R$ 5</div>
+  <img src="/tabela-tecnico/kit/mockup-completo.webp?v=3" alt="" style="width:78%;max-width:260px;height:auto;margin:0 auto 8px;display:block">
+  <div style="font-size:15px;opacity:.9;margin-bottom:6px">Modelos de orçamento • Scripts de preço • Calculadora de deslocamento • Checklist de contrato</div>
+  <div style="margin:6px 0 14px"><s style="opacity:.6;font-size:17px">R$ 27,90</s> <b style="font-size:32px;color:#86ef48;margin-left:6px">R$ 22,90</b></div>
+  <a id="upx-sim" href="#" style="display:block;background:#86ef48;color:#000;font-weight:800;font-size:17px;border-radius:10px;padding:15px 10px;text-decoration:none;box-shadow:0 4px 0 #4f9a22">SIM, QUERO O COMPLETO</a>
+  <a id="upx-nao" href="#" style="display:block;color:#fff;opacity:.65;font-size:14px;margin-top:12px;text-decoration:underline">Não, quero só a tabela básica</a>
+ </div>
+</div>
+<script>
+(function(){
+ if(!CHECKOUT.oferta)return;
+ var m=document.getElementById('upx'),sim=document.getElementById('upx-sim'),nao=document.getElementById('upx-nao'),go='';
+ function utm(b){try{var u=new URL(b),q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(function(k){var v=q.get(k);if(v)u.searchParams.set(k,v)});return u.toString()}catch(e){return b}}
+ function f(n,v){try{fbq('trackCustom',n,v?{value:v,currency:'BRL'}:{})}catch(e){}}
+ sim.href=utm(CHECKOUT.oferta);
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.buy[data-plan="basico"]');if(!b)return;e.preventDefault();go=b.href;nao.href=go;m.style.display='flex';f('ViuOfertaCompleto',22.90)},true);
+ sim.addEventListener('click',function(){f('AceitouOfertaCompleto',22.90)});
+ nao.addEventListener('click',function(){f('RecusouOfertaCompleto')});
+ document.getElementById('upx-x').addEventListener('click',function(){m.style.display='none'});
+ m.addEventListener('click',function(e){if(e.target===m)m.style.display='none'});
 })();
 </script>
 </body>
