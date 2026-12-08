@@ -55,6 +55,7 @@ const nextConfig: NextConfig = {
       { source: "/caderno-inclusao/politicas", destination: "/caderno-inclusao/politicas.html" },
       { source: "/expedicao", destination: "/expedicao/index.html" },
       { source: "/tabela-tecnico", destination: "/tabela-tecnico/index.html" },
+      { source: "/tabela-pintor", destination: "/tabela-pintor/index.html" },
       { source: "/ceia-natal", destination: "/ceia-natal/index.html" },
       { source: "/ceia-natal/janeiro", destination: "/ceia-natal/janeiro.html" },
       { source: "/ceia-natal/listas-janeiro", destination: "/ceia-natal/listas-janeiro.html" },
