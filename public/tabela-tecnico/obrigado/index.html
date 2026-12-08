@@ -1,4 +1,13 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<script src="https://gateway.zuptos.com.br/v1/upsell.js"></script>
+<script>
+  const zuptos = new ZuptosClient({
+    key: "01a255f1-67de-76f1-92a5-66c48bed860d",
+    accept: [".zuptos-payment-trigger"],
+    decline: [".zuptos-refuse-trigger"],
+  });
+  zuptos.start();
+</script>
 <title>Compra confirmada! Espere, não feche esta página</title><link rel="icon" href="/tabela-tecnico/kit/favicon-32.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#0d1b33;background:#f4f6fa;line-height:1.45}
@@ -51,16 +60,10 @@ ul{padding:0;margin:0}
 
 <div class="card preco" id="oferta">
 <div class="de">De R$ 67,00</div><div class="por">R$ 37,00</div><div class="obs">pagamento único • acesso imediato • sem mensalidade</div>
-<a class="btn" id="sim" href="#">SIM, QUERO O SISTEMA DE ORÇAMENTO<small>Adicionar ao meu pedido com 1 clique</small></a>
+<a class="btn zuptos-payment-trigger" id="sim" href="javascript:void(0)">SIM, QUERO O SISTEMA DE ORÇAMENTO<small>Adicionar ao meu pedido com 1 clique</small></a>
 <div class="obs">Você não precisa digitar o cartão de novo.</div>
-<a class="nao" id="nao" href="#">Não, obrigado. Prefiro continuar fazendo orçamento na mão.</a></div>
+<a class="nao zuptos-refuse-trigger" id="nao" href="javascript:void(0)">Não, obrigado. Prefiro continuar fazendo orçamento na mão.</a></div>
 
 <div class="card gar"><div>🛡️</div><div><b>Garantia de 7 dias.</b> Se não gostar, devolvemos 100% do valor, sem perguntas.</div></div>
 </div>
-<script>
-/* Preencher com os links de 1 clique da Zuptos */
-var UPSELL={aceitar:"",recusar:"/tabela-tecnico/obrigado/oferta-final"};
-if(UPSELL.aceitar)document.getElementById('sim').href=UPSELL.aceitar+location.search;
-document.getElementById('nao').href=UPSELL.recusar+location.search;
-</script>
 </body></html>
