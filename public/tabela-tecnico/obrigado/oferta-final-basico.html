@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<script src="https://gateway.zuptos.com.br/v1/upsell.js"></script>
+<script>
+  const zuptos = new ZuptosClient({
+    key: "01a257b5-28b3-7923-8af0-7324bb689711",
+    accept: [".zuptos-payment-trigger"],
+    decline: [".zuptos-refuse-trigger"],
+  });
+  zuptos.start();
+</script>
+<title>Compra confirmada! Espere, não feche esta página</title><link rel="icon" href="/tabela-tecnico/kit/favicon-32.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#0d1b33;background:#f4f6fa;line-height:1.45}
+.bar{background:#16a34a;color:#fff;text-align:center;padding:10px;font-weight:bold;font-size:15px}
+.prog{max-width:620px;margin:14px auto 0;padding:0 16px;font-size:13px;color:#55618a}.prog div{height:10px;background:#dde3ee;border-radius:9px;margin-top:6px;overflow:hidden}.prog span{display:block;width:95%;height:100%;background:#ff7a00}
+.w{max-width:620px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:28px;line-height:1.15;margin:14px 0 10px;text-align:center}h1 em{font-style:normal;color:#ff7a00}
+.sub{text-align:center;font-size:17px;color:#334}
+.card{background:#fff;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(13,27,51,.07)}
+img{max-width:100%;height:auto;display:block;margin:0 auto}
+h2{font-size:21px;margin:0 0 12px}
+.dor li{margin:9px 0;list-style:none;padding-left:28px;position:relative}.dor li:before{content:"✗";position:absolute;left:0;color:#dc2626;font-weight:bold}
+.ok li{margin:10px 0;list-style:none;padding-left:30px;position:relative}.ok li:before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:bold;font-size:18px}
+ul{padding:0;margin:0}
+.preco{text-align:center}.de{color:#8a93a8;text-decoration:line-through;font-size:18px}.por{font-size:46px;font-weight:bold;color:#0d1b33;margin:2px 0}.obs{font-size:14px;color:#55618a}
+.btn{display:block;width:100%;background:#16a34a;color:#fff;text-align:center;padding:20px 14px;border-radius:12px;font-size:20px;font-weight:bold;text-decoration:none;margin:16px 0 8px;box-shadow:0 6px 0 #0f7a36;animation:p 1.6s infinite}
+@keyframes p{50%{transform:scale(1.03)}}
+.btn small{display:block;font-size:13px;font-weight:normal;opacity:.9;margin-top:4px}
+.nao{display:block;text-align:center;color:#8a93a8;font-size:14px;margin-top:14px}
+.calc{display:flex;justify-content:space-between;border-bottom:1px dashed #dde3ee;padding:8px 0;font-size:15px}.calc b{color:#16a34a}
+.gar{display:flex;gap:14px;align-items:center;font-size:14px}.gar div:first-child{font-size:40px}
+</style></head><body>
+<div class="bar">✅ Pagamento aprovado! Sua Tabela de Preços 2027 já foi enviada para o seu e-mail.</div>
+<div class="prog">Etapa 3 de 3: finalizando seu pedido<div><span></span></div></div>
+<div class="w">
+<h1>Última chance: <em>versão essencial</em> por menos da metade</h1>
+<p class="sub">Entendi, talvez o sistema completo seja mais do que você precisa agora. Então leve só o principal:</p>
+<div class="card"><img src="/tabela-tecnico/kit/mockup-gerador.webp" alt="Gerador de Orçamento do Técnico" width="800" height="800" style="max-width:420px"></div>
+<div class="card"><h2>Gerador de Orçamento do Técnico</h2>
+<ul class="ok"><li>Orçamento profissional com seu nome, pronto em PDF para o WhatsApp</li>
+<li>Os +170 serviços da Tabela 2027 com preço automático</li><li>Sinal de entrada calculado sozinho</li>
+<li>Recibo e Termo de Garantia</li></ul></div>
+<div class="card preco"><div class="de">De R$ 37,00</div><div class="por">R$ 19,90</div><div class="obs">pagamento único • acesso imediato</div>
+<a class="btn zuptos-payment-trigger" id="sim" href="javascript:void(0)">SIM, QUERO O GERADOR<small>Adicionar ao meu pedido com 1 clique</small></a>
+<a class="nao zuptos-refuse-trigger" id="nao" href="javascript:void(0)">Não, obrigado. Quero só a minha tabela.</a></div>
+<div class="card gar"><div>🛡️</div><div><b>Garantia de 7 dias.</b> Devolvemos 100% se não gostar.</div></div>
+</div>
+</body></html>
