@@ -1,4 +1,13 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<script src="https://gateway.zuptos.com.br/v1/upsell.js"></script>
+<script>
+  const zuptos = new ZuptosClient({
+    key: "01a255f5-fc3e-7370-b015-36bf81c1d7a5",
+    accept: [".zuptos-payment-trigger"],
+    decline: [".zuptos-refuse-trigger"],
+  });
+  zuptos.start();
+</script>
 <title>Compra confirmada! Espere, não feche esta página</title><link rel="icon" href="/tabela-tecnico/kit/favicon-32.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#0d1b33;background:#f4f6fa;line-height:1.45}
@@ -32,14 +41,8 @@ ul{padding:0;margin:0}
 <li>Os +170 serviços da Tabela 2027 com preço automático</li><li>Sinal de entrada calculado sozinho</li>
 <li>Recibo e Termo de Garantia</li></ul></div>
 <div class="card preco"><div class="de">De R$ 37,00</div><div class="por">R$ 19,90</div><div class="obs">pagamento único • acesso imediato</div>
-<a class="btn" id="sim" href="#">SIM, QUERO O GERADOR<small>Adicionar ao meu pedido com 1 clique</small></a>
-<a class="nao" id="nao" href="#">Não, obrigado. Quero só a minha tabela.</a></div>
+<a class="btn zuptos-payment-trigger" id="sim" href="javascript:void(0)">SIM, QUERO O GERADOR<small>Adicionar ao meu pedido com 1 clique</small></a>
+<a class="nao zuptos-refuse-trigger" id="nao" href="javascript:void(0)">Não, obrigado. Quero só a minha tabela.</a></div>
 <div class="card gar"><div>🛡️</div><div><b>Garantia de 7 dias.</b> Devolvemos 100% se não gostar.</div></div>
 </div>
-<script>
-/* Preencher com os links de 1 clique da Zuptos */
-var UPSELL={aceitar:"",recusar:""};
-if(UPSELL.aceitar)document.getElementById('sim').href=UPSELL.aceitar+location.search;
-if(UPSELL.recusar)document.getElementById('nao').href=UPSELL.recusar+location.search;
-</script>
 </body></html>
