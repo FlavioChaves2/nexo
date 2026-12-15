@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Códigos de Falha 2027 · +35 Fichas de Diagnóstico de Motos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="kit/hero-600.webp" imagesrcset="kit/hero-600.webp 600w, kit/hero.webp 900w" imagesizes="(max-width:480px) 100vw, 444px">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<!-- TODO: scripts UTMify (utms + pixel) quando o pixel da oferta existir -->
+<style>
+:root{--nv:#0b1a2e;--nv2:#13263f;--lime:#b6f33a;--gr:#22a06b;--rd:#e5383b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+html{scroll-behavior:smooth}
+h1,h2,h3,.mt{font-family:Montserrat,Inter,sans-serif}
+.w{max-width:480px;margin:0 auto;padding:0 18px}
+.bar1{background:var(--rd);color:#fff;font:800 12.5px Montserrat;text-align:center;padding:12px 10px;text-transform:uppercase}
+.bar2{background:#07111f;color:#fff;font:700 12px Montserrat;text-align:center;padding:11px;text-transform:uppercase}
+.bar2 b{color:var(--lime)}
+.dk{background:var(--nv);color:#fff}
+.hero{padding:30px 0 30px;text-align:center}
+.hero h1{font-size:30px;line-height:1.12;font-weight:900;text-transform:uppercase}
+.hero h1 u{text-decoration:none;border-bottom:4px solid var(--lime)}
+.hero .sub{color:var(--lime);font:800 20px Montserrat;margin:18px 0 6px;line-height:1.3}
+.hero p.d{font-size:16px;color:#dbe4f3;margin:16px 4px}
+.chk{list-style:none;text-align:left;margin:16px 4px}
+.chk li{position:relative;padding:6px 0 6px 34px;font-weight:600;font-size:15px}
+.chk li:before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:rgba(34,160,107,.2);color:#3ecf8e;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:#0b1a2e;font:800 14.5px Montserrat;text-transform:uppercase;text-decoration:none;padding:20px 16px;border-radius:40px;margin:22px auto;box-shadow:0 6px 0 #7fae1d,0 10px 24px rgba(182,243,58,.35);max-width:440px;animation:pul 1.8s infinite}
+.btn i{font-style:normal;font-size:20px}
+@keyframes pul{50%{transform:scale(1.035)}}
+.rec{font-size:14px;font-weight:600}
+.rec b{white-space:nowrap}
+.feito{font:900 14px Montserrat;text-transform:uppercase;margin-top:18px}
+sec{display:block;padding:44px 0}
+.tt{font:900 25px Montserrat;text-align:center;line-height:1.2;margin-bottom:14px}
+.hl{background:var(--lime);padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ul{border-bottom:3px solid var(--lime)}
+.it{font-style:italic;text-align:center;font-size:15px;color:#333;margin:0 6px 18px}
+.dk .it{color:#dbe4f3}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 14px}
+.car img{flex:none;width:80%;height:auto;scroll-snap-align:center;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.fcard{background:var(--nv2);border:1px solid #23395a;border-radius:18px;padding:26px 22px;text-align:center;margin-bottom:22px}
+.ico{width:52px;height:52px;border-radius:50%;background:#163a4a;border:2px solid #2d5b6b;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.fcard h3{font-size:16.5px;font-weight:800;margin-bottom:10px}
+.fcard p{font-size:14.5px;color:#d3dcea}
+.oferta{border:1px solid #2e5a2d;border-top:4px solid var(--lime);border-radius:22px;padding:26px 20px;background:linear-gradient(#13263f,#0e1d31);text-align:center}
+.pill{display:inline-block;background:#2a4d2a;border:1px solid #4d7f2f;color:var(--lime);font:800 12.5px Montserrat;padding:10px 16px;border-radius:30px;margin-bottom:18px}
+.oferta h2{font:900 25px Montserrat;line-height:1.25;margin-bottom:16px}
+.oferta h2 span{border-bottom:3px solid var(--lime)}
+.oferta p.t{font-style:italic;font-size:15px;color:#dbe4f3;margin-bottom:18px}
+.red{background:var(--rd);color:#fff;text-align:center}
+.red h2{font:900 24px Montserrat;text-transform:uppercase;line-height:1.25;margin-bottom:16px}
+.red p{font-size:15px}
+.ideal{background:#f5f7fa}
+.icard{background:#fff;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 4px 18px rgba(15,27,51,.07)}
+.icard .ic{width:44px;height:44px;border-radius:10px;background:#e3f2fa;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.icard h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.icard p{font-size:15px;color:#444}
+.lpill{display:block;background:var(--lime);color:#0b1a2e;font:900 14px Montserrat;text-transform:uppercase;text-align:center;border-radius:30px;padding:14px;margin:0 auto 26px;max-width:360px;box-shadow:0 0 26px rgba(182,243,58,.4)}
+.prod{background:#fff;color:#111;border-radius:20px;padding:24px 22px;text-align:center}
+.prod .pp{display:inline-block;background:var(--lime);font:800 13px Montserrat;padding:9px 22px;border-radius:30px;margin-bottom:14px}
+.prod h3{font-size:22px;font-weight:900;text-transform:uppercase;line-height:1.2}
+.prod .pi{font-style:italic;color:#444;margin:10px 0 14px}
+.gl{list-style:none;text-align:left}
+.gl li{position:relative;padding:6px 0 6px 28px;font-size:15px}
+.gl li:before{content:"✓";position:absolute;left:2px;top:5px;color:var(--gr);font-weight:900}
+.est{border-top:1px dashed #cde;margin-top:16px;padding-top:16px}
+.est h4{font:800 15px Montserrat;margin-bottom:8px}
+.dot{list-style:none;text-align:left}
+.dot li{font-size:13.5px;padding:7px 0 7px 18px;position:relative;color:#333}
+.dot li:before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gr)}
+.prod .mais{font:900 19px Montserrat;margin-top:14px}
+.bh{font:900 24px Montserrat;text-align:center;line-height:1.3}
+.bh em{font-style:normal;color:var(--lime)}
+.bcard{background:#fff;color:#111;border-radius:20px;padding:12px 12px 22px;margin-bottom:24px;text-align:center}
+.bcard .im{background:#eaf3fb;border-radius:14px;padding:16px 10px}
+.bcard .im img{width:70%;margin:0 auto}
+.bcard .tg{display:inline-block;background:var(--lime);font:800 13.5px Montserrat;padding:9px 24px;border-radius:30px;margin:-12px 0 12px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.bcard h3{font-size:18.5px;font-weight:800;padding:0 8px 12px;border-bottom:1px solid #e3e8ef;margin:0 10px 12px}
+.bcard p{font-size:14.5px;color:#444;padding:0 10px}
+.bcard .vl{margin-top:14px;font:800 15px Montserrat;color:var(--gr)}
+.bcard .vl s{color:#777}
+.prices{background:#f5f7fa}
+.prices .tt span{color:var(--rd)}
+.last{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--rd);color:#fff;font:800 13px Montserrat;padding:13px;border-radius:14px}
+.plan{background:#fff;border-radius:20px;box-shadow:0 6px 22px rgba(15,27,51,.08);padding:24px 20px;text-align:center;margin:20px 0}
+.plan h3{font-size:21px;font-weight:900;margin-bottom:14px}
+.plan .de{font-size:17px;color:#555;margin-top:16px}.plan .de s{color:#666}
+.plan .por{font:900 46px Montserrat;color:var(--gr);margin:8px 0}
+.plan .x{font:800 16px Montserrat}
+.plan .dc{color:var(--rd);font-weight:700;font-size:14px;margin:12px 0 6px}
+.plan .ec{color:var(--gr);font:800 17px Montserrat}
+.plan .rc{font-weight:800;font-size:14px;margin:18px 0 8px}
+.att{border:2px solid #f3a6a6;background:#fff5f5;border-radius:14px;padding:12px;color:var(--rd);font-size:14.5px;margin-top:20px}
+.arr{color:var(--rd);font-size:24px;line-height:.6;margin-top:10px}
+.best{border:3px solid var(--lime);padding:0;overflow:hidden}
+.best .b1{background:var(--rd);color:#fff;font:800 12.5px Montserrat;padding:11px}
+.best .b2{background:var(--lime);font:900 15px Montserrat;padding:13px}
+.best .in{padding:18px 18px 22px}
+.best .all{background:var(--gr);color:#fff;font:700 13px Montserrat;border-radius:10px;padding:8px;margin-bottom:12px}
+.best .bib{font:800 16px Montserrat;margin:8px 0 10px}.best .bib span{color:var(--rd)}
+.gar{color:var(--rd);font-size:14px;font-weight:600;margin-top:4px}
+.gar b{font-weight:800}
+.sg{display:flex;justify-content:center;align-items:center;gap:8px;color:#555;font-size:13.5px;margin-top:16px}
+.gtt{font:900 26px Montserrat;text-align:center}.gtt span{color:var(--gr)}
+.gsub{color:var(--gr);font:800 14px Montserrat;text-align:center;margin:10px 0 18px;text-transform:uppercase}
+.gtx{text-align:center;font-size:15px}
+.seal{width:150px;margin:0 auto 22px}
+.steps .tt span{color:var(--lime)}
+.st{background:#fff;color:#111;border-radius:20px;padding:34px 20px 24px;text-align:center;margin:32px 0 0;position:relative}
+.st .n{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--lime);font:900 14px Montserrat;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(182,243,58,.6)}
+.st .c{width:72px;height:72px;border-radius:50%;background:var(--nv);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px}
+.st h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.st p{font-size:14px;color:#555}
+.faq{background:#f5f7fa}
+.faq .tt{margin-bottom:6px}
+details{background:#fff;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(15,27,51,.06)}
+summary{list-style:none;font:700 15px Montserrat;padding:18px 44px 18px 18px;cursor:pointer;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:18px;top:14px;font-size:22px;color:var(--gr)}
+details[open] summary:after{content:"–"}
+details p{padding:0 18px 18px;font-size:14.5px;color:#444}
+footer{background:var(--nv);color:#9fb0c8;font-size:12px;text-align:center;padding:30px 20px}
+footer p{margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="bar1">⚡ Oferta especial disponível apenas hoje <span id="hoje"></span></div>
+<div class="bar2">🔒 Compra <b>100% segura</b> e protegida</div>
+
+<section class="dk hero"><div class="w">
+<h1>Códigos de Falha <u>2027</u></h1>
+<div class="sub">+35 Fichas Visuais de Diagnóstico de Motos com Injeção</div>
+<img src="kit/hero-600.webp" srcset="kit/hero-600.webp 600w, kit/hero.webp 900w" sizes="(max-width:480px) 100vw, 444px" width="900" height="900" fetchpriority="high" decoding="async" alt="Códigos de Falha 2027 + 4 bônus" style="margin:20px auto 0">
+<p class="d">Motos <b>Honda e Yamaha</b>: você conta as piscadas da luz da injeção, acha o código e enxerga na hora o que testar primeiro. Sem scanner e sem trocar peça no chute.</p>
+<ul class="chk">
+<li>+35 fichas visuais para consulta rápida na oficina</li>
+<li>Códigos Honda e Yamaha explicados, com piscadas desenhadas</li>
+<li>Causas, testes com multímetro e passo a passo SIM/NÃO</li>
+</ul>
+<a class="btn" href="#planos">Quero acessar agora <i>→</i></a>
+<p class="rec">Você recebe tudo na hora, direto no seu 🟢 <b>WhatsApp</b> e no seu ✉️ <b>E-mail</b></p>
+<p class="feito">Feito para quem trabalha ou quer trabalhar com mecânica de moto!</p>
+</div></section>
+
+<section><div class="w">
+<h2 class="tt">📖 <span class="hl">Veja por dentro do material</span></h2>
+</div>
+<div class="car">
+<img src="kit/pag1.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag2.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag3.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag4.webp" alt="" width="620" height="877" loading="lazy" decoding="async">
+</div>
+<div class="w"><p class="it" style="margin-top:14px">Cada ficha é visual, técnica e organizada para você entender o código, ver as causas mais prováveis, saber o que testar primeiro e seguir a sequência certa até achar o defeito.</p></div>
+<div class="car">
+<img src="kit/pag5.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag6.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag7.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag8.webp" alt="" width="620" height="877" loading="lazy" decoding="async">
+</div>
+</section>
+
+<section class="dk"><div class="w">
+<h2 class="tt">O que este material vai fazer pelo seu <span class="ul">dia a dia na oficina</span></h2>
+<p class="it">Abra no código, veja as causas e teste na ordem certa.</p>
+<div class="fcard"><div class="ico">⚡</div><h3>Descobrir o defeito pela luz da injeção</h3><p>Você aprende a contar as piscadas da Honda e a usar o modo diagnóstico da Yamaha para ler o código sem scanner, e vai direto à ficha certa.</p></div>
+<div class="fcard"><div class="ico">🔥</div><h3>Saber o que testar primeiro</h3><p>Cada ficha separa as causas da mais simples e barata (conector, bateria, filtro) até a mais cara, para você não perder tempo nem dinheiro.</p></div>
+<div class="fcard"><div class="ico">🌡️</div><h3>Medir sensores, bico e bobina com o multímetro</h3><p>Você vê o valor de referência e o jeito certo de medir MAP, TPS, sensor de temperatura, bico injetor, bobina e sensor de rotação.</p></div>
+<div class="fcard"><div class="ico">🔌</div><h3>Resolver também defeitos sem luz acesa</h3><p>Não pega, falha em alta, marcha lenta oscilando, consumo alto, bateria descarregando e moto que morre quando esquenta também têm ficha.</p></div>
+
+<div class="oferta">
+<div class="pill">⚡ Oferta especial para quem quer parar de trocar peça no chute</div>
+<h2>Você não precisa de scanner caro, precisa <span>ENTENDER O QUE A LUZ DA INJEÇÃO ESTÁ DIZENDO</span></h2>
+<p class="t">A moto chega com a luz da injeção piscando. Você sabe que é algum sensor, mas qual? Conta as piscadas e não lembra o que o código significa. Troca o sensor de temperatura e o defeito continua. O cliente pergunta quanto vai ficar e você não sabe nem por onde começar. Procura no YouTube, acha vídeo de outro modelo, lista de código incompleta em fórum e informação que não bate. Você não precisa de mais informação espalhada. Precisa de um guia pronto para abrir no código certo e ver na hora o que testar.</p>
+<ul class="chk">
+<li>Guia completo com +35 fichas visuais</li>
+<li>Códigos Honda e Yamaha + defeitos sem luz acesa</li>
+<li>Ler o código → Achar a causa → Testar → Resolver</li>
+</ul>
+<p style="font-weight:700;margin-top:12px">Garanta agora seu guia de códigos de falha.</p>
+<a class="btn" href="#planos">Quero acessar agora! <i>→</i></a>
+</div>
+</div></section>
+
+<section class="red"><div class="w">
+<h2>Quanto antes você entender os códigos, menos peça vai trocar no chute</h2>
+<p>Se você quer parar de adivinhar o defeito toda vez que a luz da injeção acende, ter uma referência visual organizada deixa o diagnóstico muito mais rápido. Trocar peça sem testar custa caro para você e para o cliente, e queima a sua confiança. Comece hoje a ler o código, testar na ordem certa e entregar a moto resolvida.</p>
+<a class="btn" href="#planos">Quero acessar agora! <i>→</i></a>
+</div></section>
+
+<section class="ideal"><div class="w">
+<h2 class="tt" style="font-size:30px">Ideal para você que:</h2>
+<div class="icard"><div class="ic">🏍️</div><h3>Já mexe com moto, mas trava na injeção eletrônica</h3><p>Sabe fazer revisão, freio e relação, mas quando a luz da injeção acende não sabe o que o código quer dizer.</p></div>
+<div class="icard"><div class="ic">🛡️</div><h3>Não tem scanner ou não quer depender dele</h3><p>Quer ler os códigos pelas piscadas da luz e pelo painel, e saber quais testes fazer com um multímetro simples.</p></div>
+<div class="icard"><div class="ic">👥</div><h3>Está começando na mecânica de moto</h3><p>Quer um material visual, direto ao ponto, para aprender a diagnosticar sem ficar perdido em vídeos longos.</p></div>
+<div class="icard"><div class="ic">📱</div><h3>Quer algo pronto para consultar na oficina</h3><p>Busca um guia para abrir no celular ou imprimir e deixar na bancada na hora do atendimento.</p></div>
+</div></section>
+
+<section class="dk"><div class="w">
+<div class="lpill">⚡ Tudo o que você vai receber<br>(acesso imediato)</div>
+<div class="prod">
+<span class="pp">📦 Produto Principal</span>
+<h3>Códigos de Falha 2027</h3>
+<p class="pi">Guia visual em PDF com +35 fichas de diagnóstico de motos com injeção eletrônica:</p>
+<ul class="gl">
+<li>COMO LER: Piscadas da luz da injeção Honda (longa e curta)</li>
+<li>COMO LER: Modo diagnóstico do painel Yamaha</li>
+<li>TABELA RÁPIDA: Todos os códigos Honda em uma página</li>
+<li>TABELA RÁPIDA: Todos os códigos Yamaha em uma página</li>
+<li>FICHAS HONDA: MAP, temperatura, TPS, ar admitido, velocidade, bico injetor, sonda lambda, marcha lenta, módulo e inclinação</li>
+<li>FICHAS YAMAHA: Rotação (CKP), pressão, TPS, descanso, temperatura, sonda, queda, bobina, bico, velocidade, tensão, recarga e módulo</li>
+<li>FICHAS SEM LUZ: Não pega, falha em alta, marcha lenta oscilando, consumo alto, bateria descarregando e morre quando esquenta</li>
+</ul>
+<div class="est"><h4>Estrutura de cada ficha:</h4>
+<ul class="dot">
+<li>Sintoma que o cliente relata</li>
+<li>5 causas mais prováveis com ilustração</li>
+<li>O que verificar primeiro</li>
+<li>Sinais comuns na moto</li>
+<li>Passo a passo SIM/NÃO até o defeito</li>
+<li>Dica do mecânico, atenção e importante</li>
+<li>Valores de referência para o multímetro</li>
+</ul></div>
+<p class="mais">+ 4 Super Bônus Estratégicos Abaixo 👇</p>
+</div>
+</div></section>
+
+<section class="dk" style="padding-top:10px"><div class="w">
+<h2 class="bh">🎁 Bônus inclusos: ao adquirir o <em>Plano Completo</em> você leva 4 SUPER BÔNUS ESTRATÉGICOS!</h2>
+<p class="it" style="margin-top:12px">(disponíveis apenas hoje · se comprar depois, não ganha)</p>
+<div class="lpill">🎁 4 Bônus Estratégicos</div>
+<div class="bcard"><div class="im"><img src="kit/bonus1-box.webp" width="440" height="623" alt="" loading="lazy" decoding="async"></div><span class="tg">🎁 Bônus #1 - Hoje!</span><h3>Mapa Mental de Diagnóstico</h3><p>8 mapas visuais que vão do sintoma até o teste: moto não pega, falha em alta, marcha lenta ruim, consumo alto, bateria descarregando, morre quando esquenta, luz da injeção acesa e fumaça no escape.</p><div class="vl">Valor: <s>R$ 19,90</s> · Hoje: GRÁTIS</div></div>
+<div class="bcard"><div class="im"><img src="kit/bonus2-box.webp" width="440" height="639" alt="" loading="lazy" decoding="async"></div><span class="tg">🎁 Bônus #2 - Hoje!</span><h3>Guia do Multímetro para Moto</h3><p>12 testes passo a passo para medir bateria, recarga, estator, regulador, sensores, bico injetor, bobina, sensor de rotação, fio rompido e fuga de corrente.</p><div class="vl">Valor: <s>R$ 17,90</s> · Hoje: GRÁTIS</div></div>
+<div class="bcard"><div class="im"><img src="kit/bonus3-box.webp" width="440" height="642" alt="" loading="lazy" decoding="async"></div><span class="tg">🎁 Bônus #3 - Hoje!</span><h3>Tabela de Preços 2027 do Mecânico de Moto</h3><p>80 serviços organizados em 8 categorias, com tempo de execução e preço mínimo, médio e premium para você parar de cobrar barato.</p><div class="vl">Valor: <s>R$ 19,90</s> · Hoje: GRÁTIS</div></div>
+<div class="bcard"><div class="im"><img src="kit/bonus4-box.webp" width="440" height="683" alt="" loading="lazy" decoding="async"></div><span class="tg">🎁 Bônus #4 - Hoje!</span><h3>Checklist de Revisão e Entrega</h3><p>Ordem de serviço, checklist de entrada, revisão completa e entrega da moto, com termo de garantia pronto para imprimir.</p><div class="vl">Valor: <s>R$ 14,90</s> · Hoje: GRÁTIS</div></div>
+</div></section>
+
+<section><div class="w">
+<h2 class="tt">★ Veja como o <span style="color:var(--gr)">material</span> funciona na prática</h2>
+</div>
+<div class="car">
+<img src="kit/pag3.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag6.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag2.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="kit/pag7.webp" alt="" width="620" height="877" loading="lazy" decoding="async">
+</div>
+</section>
+
+<section class="prices" id="planos"><div class="w">
+<h2 class="tt">⏰ Oferta válida por <span>tempo limitado</span></h2>
+<p style="text-align:center;font-size:15px;margin-bottom:18px">Garanta enquanto o <b>Plano Completo</b> está em promoção · válido somente hoje, <b class="hj"></b>.</p>
+<div class="last">⏱️ 🔥 Última chance · a oferta termina hoje!</div>
+
+<div class="plan">
+<h3>🔥 Plano Básico</h3>
+<img src="kit/basico.webp" width="520" height="762" alt="Guia Códigos de Falha 2027" loading="lazy" decoding="async" style="width:62%;margin:0 auto">
+<div class="de">de <s>R$37,00</s> por:</div>
+<div class="por">R$17,90</div>
+<div class="x">ou 4x de R$4,47 no cartão</div>
+<div class="dc">Desconto de 51%</div>
+<div class="ec">✓ Você economiza R$19,10</div>
+<div class="rc">O que você recebe:</div>
+<ul class="gl"><li>Códigos de Falha 2027 · +35 Fichas de Diagnóstico</li></ul>
+<a class="btn" href="#planos" data-ck="basico" style="animation:none">Quero aproveitar <i>→</i></a>
+<div class="att">⚠️ <b>Atenção:</b> Temos uma oferta <u>ainda melhor</u> com os 4 bônus! Veja abaixo.</div>
+<div class="arr">⌄<br>⌄</div>
+</div>
+
+<div class="plan best">
+<div class="b1">⏱️ Última chance · a oferta termina hoje!</div>
+<div class="b2">⭐ Plano Completo · Mais Vendido</div>
+<div class="in">
+<div class="all">✓ Todos os bônus inclusos (MELHOR VALOR!)</div>
+<img src="kit/hero-600.webp" width="600" height="600" alt="Kit completo" loading="lazy" decoding="async">
+<div class="bib">Guia Completo em PDF Digital <span>(Acesso Imediato)</span></div>
+<ul class="gl">
+<li>Códigos de Falha 2027 · +35 Fichas de Diagnóstico</li>
+<li>🎁 BÔNUS #1: Mapa Mental de Diagnóstico</li>
+<li>🎁 BÔNUS #2: Guia do Multímetro para Moto</li>
+<li>🎁 BÔNUS #3: Tabela de Preços 2027 do Mecânico de Moto</li>
+<li>🎁 BÔNUS #4: Checklist de Revisão e Entrega</li>
+<li>✨ Acesso imediato por e-mail e WhatsApp (100% digital)</li>
+<li>✨ Pronto para imprimir ou usar no celular, tablet ou PC</li>
+<li>✨ Leia o código e saiba o que testar primeiro</li>
+<li>✨ Consulte rapidamente durante o atendimento na oficina</li>
+</ul>
+<div class="de">de <s>R$57,00</s> por:</div>
+<div class="por">R$27,90</div>
+<div class="x">ou 4x de R$6,97 no cartão</div>
+<div class="dc">Desconto de 51%</div>
+<div class="ec">✓ Você economiza R$29,10</div>
+<a class="btn" href="#planos" data-ck="completo">Quero aproveitar <i>→</i></a>
+<p class="gar">🔥 <b>Garanta agora:</b> leia o código, ache a causa e resolva o defeito!</p>
+<div class="sg">🛡️ 15 dias de garantia incondicional</div>
+</div></div>
+</div></section>
+
+<section><div class="w">
+<svg class="seal" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#e7a400"/><circle cx="100" cy="100" r="78" fill="#ffcf4d" stroke="#fff" stroke-width="4" stroke-dasharray="4 6"/><text x="100" y="98" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="58" fill="#5a3d00">15</text><text x="100" y="128" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="20" fill="#5a3d00">DIAS</text><text x="100" y="152" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="12" fill="#5a3d00">DE GARANTIA</text></svg>
+<h2 class="gtt">Garantia de <span>15 dias</span></h2>
+<p class="gsub">Seu investimento é totalmente seguro</p>
+<p class="gtx">Oferecemos <b>15 dias de garantia</b> para você avaliar o material. Se decidir que o guia não ajudou você a entender os códigos de falha, achar as causas mais prováveis e organizar o diagnóstico das motos com mais clareza, basta solicitar o reembolso e devolveremos todo o valor pago. <b>Sem complicação, sem burocracia.</b></p>
+</div></section>
+
+<section class="dk steps"><div class="w">
+<h2 class="tt">Como <span>funciona o acesso</span></h2>
+<p style="text-align:center;color:#c9d4e6;font-size:14.5px">Passo a passo: do pagamento ao diagnóstico da moto</p>
+<div class="st"><div class="n">01</div><div class="c">🛒</div><h3>Finalize a compra de forma segura</h3><p>Você conclui o pagamento de forma 100% segura e protegida.</p></div>
+<div class="st"><div class="n">02</div><div class="c">✉️</div><h3>Receba o material no e-mail e WhatsApp</h3><p>Acesso imediato após a confirmação do pagamento. O guia em PDF chega direto no seu e-mail e no seu WhatsApp.</p></div>
+<div class="st"><div class="n">03</div><div class="c">🖨️</div><h3>Imprima ou use no celular</h3><p>Imprima em casa, na gráfica ou consulte direto pelo celular, tablet ou computador, onde quiser.</p></div>
+<div class="st"><div class="n">04</div><div class="c">🔧</div><h3>Leia o código e abra a ficha correspondente</h3><p>Quando a moto chegar com a luz da injeção piscando, conte as piscadas ou entre no modo diagnóstico, abra a ficha do código e siga a sequência Ler → Achar a causa → Testar → Resolver.</p></div>
+<a class="btn" href="#planos">Quero acessar agora <i>→</i></a>
+</div></section>
+
+<section class="faq"><div class="w">
+<h2 class="tt">Perguntas Frequentes</h2>
+<p style="text-align:center;color:#555;margin-bottom:20px">Tire suas dúvidas antes de garantir seu material</p>
+<details><summary>Como recebo o material?</summary><p>O material é 100% digital, em PDF. Assim que o pagamento for confirmado, o acesso chega no seu e-mail e no seu WhatsApp. Sem frete e sem espera.</p></details>
+<details><summary>Preciso ter scanner?</summary><p>Não. O guia ensina a ler os códigos pelas piscadas da luz da injeção (Honda) e pelo modo diagnóstico do painel (Yamaha). Para os testes, um multímetro simples já resolve.</p></details>
+<details><summary>Serve para quais motos?</summary><p>Motos Honda e Yamaha com injeção eletrônica. Como códigos e valores podem variar por modelo e ano, o guia indica sempre conferir o manual de serviço do seu modelo.</p></details>
+<details><summary>Preciso já trabalhar como mecânico para usar?</summary><p>Não. As fichas mostram o caminho do teste mais simples ao mais complexo, então servem tanto para quem está começando quanto para quem já tem oficina.</p></details>
+<details><summary>Quanto tempo leva para receber?</summary><p>Chega na hora, logo após a confirmação do pagamento.</p></details>
+<details><summary>Posso imprimir os PDFs?</summary><p>Sim. As tabelas rápidas e o checklist foram feitos para imprimir e deixar na bancada ou na parede da oficina.</p></details>
+<details><summary>Tem garantia?</summary><p>Sim! Você tem 15 dias de garantia incondicional. Se não gostar, devolvemos 100% do valor pago.</p></details>
+<details><summary>É seguro comprar?</summary><p>Sim. O pagamento é processado por uma plataforma segura, e os seus dados ficam protegidos.</p></details>
+<a class="btn" href="#planos">Sim, quero o Códigos de Falha 2027 agora! <i>→</i></a>
+</div></section>
+
+<footer>
+<p>Copyright © 2026 - Todos os direitos reservados.</p>
+<p>Material técnico independente, sem vínculo, autorização ou endosso da Honda, Yamaha ou de qualquer fabricante. As marcas são citadas apenas para identificar a compatibilidade.</p>
+<p>Este site não possui qualquer vínculo com o Facebook™, Instagram™, Google™ ou qualquer outra plataforma mencionada.</p>
+<p>A reprodução não autorizada, total ou parcial, por qualquer meio, constitui violação de direitos autorais e pode resultar em sanções civis e criminais, de acordo com a legislação aplicável.</p>
+</footer>
+<script>
+var d=new Date(),t=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+document.getElementById('hoje').textContent=t;document.querySelectorAll('.hj').forEach(function(e){e.textContent=t});
+</script>
+</body>
+</html>
