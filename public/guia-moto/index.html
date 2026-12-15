@@ -148,7 +148,7 @@ footer p{margin-bottom:10px}
 <li>Códigos Honda e Yamaha explicados, com piscadas desenhadas</li>
 <li>Causas, testes com multímetro e passo a passo SIM/NÃO</li>
 </ul>
-<a class="btn" href="#planos">Quero acessar agora <i>→</i></a>
+<a class="btn" href="#completo">Quero acessar agora <i>→</i></a>
 <p class="rec">Você recebe tudo na hora, direto no seu 🟢 <b>WhatsApp</b> e no seu ✉️ <b>E-mail</b></p>
 <p class="feito">Feito para quem trabalha ou quer trabalhar com mecânica de moto!</p>
 </div></section>
@@ -183,14 +183,14 @@ footer p{margin-bottom:10px}
 <li>Ler o código → Achar a causa → Testar → Resolver</li>
 </ul>
 <p style="font-weight:700;margin-top:12px">Garanta agora seu guia de códigos de falha.</p>
-<a class="btn" href="#planos">Quero acessar agora! <i>→</i></a>
+<a class="btn" href="#completo">Quero acessar agora! <i>→</i></a>
 </div>
 </div></section>
 
 <section class="red"><div class="w">
 <h2>Quanto antes você entender os códigos, menos peça vai trocar no chute</h2>
 <p>Se você quer parar de adivinhar o defeito toda vez que a luz da injeção acende, ter uma referência visual organizada deixa o diagnóstico muito mais rápido. Trocar peça sem testar custa caro para você e para o cliente, e queima a sua confiança. Comece hoje a ler o código, testar na ordem certa e entregar a moto resolvida.</p>
-<a class="btn" href="#planos">Quero acessar agora! <i>→</i></a>
+<a class="btn" href="#completo">Quero acessar agora! <i>→</i></a>
 </div></section>
 
 <section class="ideal"><div class="w">
@@ -263,12 +263,12 @@ footer p{margin-bottom:10px}
 <div class="ec">✓ Você economiza R$19,10</div>
 <div class="rc">O que você recebe:</div>
 <ul class="gl"><li>Códigos de Falha 2027 · +35 Fichas de Diagnóstico</li></ul>
-<a class="btn" href="https://app.zuptos.com.br/checkout/f196d47ed8484bba" style="animation:none">Quero aproveitar <i>→</i></a>
+<a class="btn" id="btnBasico" href="https://app.zuptos.com.br/checkout/f196d47ed8484bba" style="animation:none">Quero aproveitar <i>→</i></a>
 <div class="att">⚠️ <b>Atenção:</b> Temos uma oferta <u>ainda melhor</u> com os 4 bônus! Veja abaixo.</div>
 <div class="arr">⌄<br>⌄</div>
 </div>
 
-<div class="plan best">
+<div class="plan best" id="completo" style="scroll-margin-top:16px">
 <div class="b1">⏱️ Última chance · a oferta termina hoje!</div>
 <div class="b2">⭐ Plano Completo · Mais Vendido</div>
 <div class="in">
@@ -311,7 +311,7 @@ footer p{margin-bottom:10px}
 <div class="st"><div class="n">02</div><div class="c">✉️</div><h3>Receba o material no e-mail e WhatsApp</h3><p>Acesso imediato após a confirmação do pagamento. O guia em PDF chega direto no seu e-mail e no seu WhatsApp.</p></div>
 <div class="st"><div class="n">03</div><div class="c">🖨️</div><h3>Imprima ou use no celular</h3><p>Imprima em casa, na gráfica ou consulte direto pelo celular, tablet ou computador, onde quiser.</p></div>
 <div class="st"><div class="n">04</div><div class="c">🔧</div><h3>Leia o código e abra a ficha correspondente</h3><p>Quando a moto chegar com a luz da injeção piscando, conte as piscadas ou entre no modo diagnóstico, abra a ficha do código e siga a sequência Ler → Achar a causa → Testar → Resolver.</p></div>
-<a class="btn" href="#planos">Quero acessar agora <i>→</i></a>
+<a class="btn" href="#completo">Quero acessar agora <i>→</i></a>
 </div></section>
 
 <section class="faq"><div class="w">
@@ -325,7 +325,7 @@ footer p{margin-bottom:10px}
 <details><summary>Posso imprimir os PDFs?</summary><p>Sim. As tabelas rápidas e o checklist foram feitos para imprimir e deixar na bancada ou na parede da oficina.</p></details>
 <details><summary>Tem garantia?</summary><p>Sim! Você tem 15 dias de garantia incondicional. Se não gostar, devolvemos 100% do valor pago.</p></details>
 <details><summary>É seguro comprar?</summary><p>Sim. O pagamento é processado por uma plataforma segura, e os seus dados ficam protegidos.</p></details>
-<a class="btn" href="#planos">Sim, quero o Códigos de Falha 2027 agora! <i>→</i></a>
+<a class="btn" href="#completo">Sim, quero o Códigos de Falha 2027 agora! <i>→</i></a>
 </div></section>
 
 <footer>
@@ -342,6 +342,24 @@ document.querySelectorAll('.car').forEach(function(c,i){
   while(c.firstChild)t.appendChild(c.firstChild);
   t.querySelectorAll('img').forEach(function(im){im.loading='eager'});t.innerHTML+=t.innerHTML;t.style.animationDuration=(t.children.length/2*2.6)+'s';c.appendChild(t);
 });
+</script>
+<div id="pop" style="display:none;position:fixed;inset:0;background:rgba(5,12,24,.78);z-index:999;align-items:center;justify-content:center;padding:18px">
+<div style="background:#fff;border-radius:20px;max-width:400px;width:100%;padding:26px 20px 20px;text-align:center;position:relative;border-top:6px solid #b6f33a">
+<button id="popX" aria-label="Fechar" style="position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px;color:#999;cursor:pointer">×</button>
+<div style="font:900 13px Montserrat;color:#e5383b;text-transform:uppercase">⚠️ Espera! Oferta única</div>
+<h3 style="font:900 22px Montserrat;margin:10px 0 8px;line-height:1.25">Leve o <span style="border-bottom:3px solid #b6f33a">Kit Completo</span> com os 4 bônus</h3>
+<p style="font-size:14.5px;color:#444;margin-bottom:12px">Mapa Mental de Diagnóstico + Guia do Multímetro + Tabela de Preços do Mecânico + Checklist de Revisão</p>
+<div style="font-size:14px;color:#888">De <s>R$27,90</s> por apenas</div>
+<div style="font:900 40px Montserrat;color:#22a06b;margin:2px 0 4px">R$22,90</div>
+<div style="font-size:13px;color:#666;margin-bottom:6px">só R$5 a mais que o básico</div>
+<a class="btn" href="https://app.zuptos.com.br/checkout/8d9b60a88f36d82d" style="margin:14px auto 10px">Quero o completo por R$22,90 <i>→</i></a>
+<a href="https://app.zuptos.com.br/checkout/f196d47ed8484bba" style="font-size:13px;color:#888;text-decoration:underline">Não, quero só o básico por R$17,90</a>
+</div></div>
+<script>
+(function(){var p=document.getElementById('pop');
+document.getElementById('btnBasico').addEventListener('click',function(e){e.preventDefault();p.style.display='flex'});
+document.getElementById('popX').addEventListener('click',function(){p.style.display='none'});
+p.addEventListener('click',function(e){if(e.target===p)p.style.display='none'});})();
 </script>
 </body>
 </html>
