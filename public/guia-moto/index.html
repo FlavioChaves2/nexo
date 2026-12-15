@@ -331,6 +331,17 @@ footer p{margin-bottom:10px}
 <script>
 var d=new Date(),t=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
 document.getElementById('hoje').textContent=t;document.querySelectorAll('.hj').forEach(function(e){e.textContent=t});
+document.querySelectorAll('.car').forEach(function(c){
+  var pausa=0;
+  ['touchstart','mousedown','wheel'].forEach(function(ev){c.addEventListener(ev,function(){pausa=Date.now()+5000},{passive:true})});
+  setInterval(function(){
+    if(Date.now()<pausa||document.visibilityState!=='visible')return;
+    var im=c.querySelector('img');if(!im)return;
+    var passo=im.offsetWidth+14;
+    if(c.scrollLeft+c.clientWidth>=c.scrollWidth-5)c.scrollTo({left:0,behavior:'smooth'});
+    else c.scrollBy({left:passo,behavior:'smooth'});
+  },2500);
+});
 </script>
 </body>
 </html>
