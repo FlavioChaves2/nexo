@@ -42,7 +42,7 @@ sec{display:block;padding:44px 0}
 .it{font-style:italic;text-align:center;font-size:15px;color:#333;margin:0 6px 18px}
 .dk .it{color:#dbe4f3}
 .car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 14px}
-.car{overflow:hidden!important;scroll-snap-type:none!important;padding:6px 0 14px!important}.trk{display:flex;gap:14px;width:max-content;animation:rolar 25s linear infinite}.trk.rev{animation-direction:reverse}.trk img{width:240px!important}@keyframes rolar{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+.car{overflow:hidden!important;scroll-snap-type:none!important;padding:6px 0 14px!important}.trk{display:flex;gap:14px;width:max-content;animation:rolar 10s linear infinite;will-change:transform}.trk.rev{animation-direction:reverse}.trk img{width:min(80vw,340px)!important}@keyframes rolar{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
 .car img{flex:none;width:80%;height:auto;scroll-snap-align:center;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
 .fcard{background:var(--nv2);border:1px solid #23395a;border-radius:18px;padding:26px 22px;text-align:center;margin-bottom:22px}
 .ico{width:52px;height:52px;border-radius:50%;background:#163a4a;border:2px solid #2d5b6b;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px}
@@ -152,11 +152,11 @@ footer p{margin-bottom:10px}
 <h2 class="tt">📖 <span class="hl">Veja por dentro do material</span></h2>
 </div>
 <div class="car">
-<img src="/guia-moto/kit/pag1.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag2.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag3.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag4.webp" alt="" width="620" height="877" loading="lazy" decoding="async">
+<img src="/guia-moto/kit/pag1.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag2.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag3.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag4.webp" alt="" width="620" height="877" loading="eager" decoding="async">
 </div>
 <div class="w"><p class="it" style="margin-top:14px">Cada ficha é visual, técnica e organizada para você entender o código, ver as causas mais prováveis, saber o que testar primeiro e seguir a sequência certa até achar o defeito.</p></div>
 <div class="car">
-<img src="/guia-moto/kit/pag5.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag6.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag7.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag8.webp" alt="" width="620" height="877" loading="lazy" decoding="async">
+<img src="/guia-moto/kit/pag5.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag6.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag7.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag8.webp" alt="" width="620" height="877" loading="eager" decoding="async">
 </div>
 </section>
 
@@ -239,7 +239,7 @@ footer p{margin-bottom:10px}
 <h2 class="tt">★ Veja como o <span style="color:var(--gr)">material</span> funciona na prática</h2>
 </div>
 <div class="car">
-<img src="/guia-moto/kit/pag3.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag6.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag2.webp" alt="" width="620" height="877" loading="lazy" decoding="async"><img src="/guia-moto/kit/pag7.webp" alt="" width="620" height="877" loading="lazy" decoding="async">
+<img src="/guia-moto/kit/pag3.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag6.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag2.webp" alt="" width="620" height="877" loading="eager" decoding="async"><img src="/guia-moto/kit/pag7.webp" alt="" width="620" height="877" loading="eager" decoding="async">
 </div>
 </section>
 
@@ -335,7 +335,7 @@ document.getElementById('hoje').textContent=t;document.querySelectorAll('.hj').f
 document.querySelectorAll('.car').forEach(function(c,i){
   var t=document.createElement('div');t.className='trk'+(i%2?' rev':'');
   while(c.firstChild)t.appendChild(c.firstChild);
-  t.innerHTML+=t.innerHTML;c.appendChild(t);
+  t.querySelectorAll('img').forEach(function(im){im.loading='eager'});t.innerHTML+=t.innerHTML;t.style.animationDuration=(t.children.length/2*2.6)+'s';c.appendChild(t);
 });
 </script>
 </body>
