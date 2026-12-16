@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/guia-moto/kit/hero-600.webp" imagesrcset="/guia-moto/kit/hero-600.webp 600w, /guia-moto/kit/hero.webp 900w" imagesizes="(max-width:480px) 100vw, 444px">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet"></noscript>
 <!-- UTMify: repassa as UTMs para o checkout -->
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <!-- Pixel da UTMify desta oferta (Guia Moto): dispara o pixel Meta com deduplicação. Mesmo script do painel, sem a ofuscação. Não recolocar o fbq. -->
@@ -340,7 +340,7 @@ document.getElementById('hoje').textContent=t;document.querySelectorAll('.hj').f
 document.querySelectorAll('.car').forEach(function(c,i){
   var t=document.createElement('div');t.className='trk'+(i%2?' rev':'');
   while(c.firstChild)t.appendChild(c.firstChild);
-  t.querySelectorAll('img').forEach(function(im){im.loading='eager'});t.innerHTML+=t.innerHTML;t.style.animationDuration=(t.children.length/2*2.6)+'s';c.appendChild(t);
+  t.querySelectorAll('img').forEach(function(im){im.loading=i<2?'eager':'lazy'});t.innerHTML+=t.innerHTML;t.style.animationDuration=(t.children.length/2*2.6)+'s';c.appendChild(t);
 });
 </script>
 <div id="pop" style="display:none;position:fixed;inset:0;background:rgba(5,12,24,.78);z-index:999;align-items:center;justify-content:center;padding:18px">
@@ -357,9 +357,11 @@ document.querySelectorAll('.car').forEach(function(c,i){
 </div></div>
 <script>
 (function(){var p=document.getElementById('pop');
-document.getElementById('btnBasico').addEventListener('click',function(e){e.preventDefault();p.style.display='flex'});
-document.getElementById('popX').addEventListener('click',function(){p.style.display='none'});
-p.addEventListener('click',function(e){if(e.target===p)p.style.display='none'});})();
+function f(){p.style.display='none';document.body.style.overflow=''}
+document.getElementById('btnBasico').addEventListener('click',function(e){e.preventDefault();p.style.display='flex';document.body.style.overflow='hidden'});
+document.getElementById('popX').addEventListener('click',f);
+p.addEventListener('click',function(e){if(e.target===p)f()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')f()});})();
 </script>
 </body>
 </html>
