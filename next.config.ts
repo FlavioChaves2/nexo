@@ -37,7 +37,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    return { beforeFiles: [
+      // 17/12: a raiz mostra a vitrine dos guias; o marketplace de jogos fica em /marketplace.
+      { source: "/", destination: "/inicio/index.html" },
+    ], afterFiles: [
       { source: "/divulgadores-oyikbtkx", destination: "/divulgadores-oyikbtkx/index.html" },
       // Teste de 15/11: quem clica no anúncio já abre o guia (a página de entrada antiga foi renomeada para entrada.html, senão a Vercel a serve no lugar do guia).
       { source: "/curriculo-europeu", destination: "/curriculo-europeu/guia.html" },
@@ -70,7 +73,7 @@ const nextConfig: NextConfig = {
       { source: "/ceia-natal/extra-anonovo-q4m8", destination: "/ceia-natal/extra-anonovo-q4m8/index.html" },
       { source: "/ceia-natal/janeiro-acesso-w5n8", destination: "/ceia-natal/janeiro-acesso-w5n8/index.html" },
       { source: "/ceia-natal/listas-acesso-p3v7", destination: "/ceia-natal/listas-acesso-p3v7/index.html" },
-    ];
+    ], fallback: [] };
   },
   experimental: {
     serverActions: { allowedOrigins: ["*.trycloudflare.com"], bodySizeLimit: "4mb" },
