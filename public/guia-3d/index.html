@@ -348,13 +348,19 @@ document.querySelectorAll('.car').forEach(function(c,i){
     if(!drag&&vis){if(Math.abs(vel)>0.05){x+=vel*dt;vel*=Math.pow(0.94,dt)}else if(ts>hold){x+=v*dt}pos()}
     requestAnimationFrame(loop)}
   requestAnimationFrame(loop);
-  t.addEventListener('pointerdown',function(e){drag=true;axis=0;sx=lx=e.clientX;sy=e.clientY;bx=x;vel=0;t.classList.add('drag');try{t.setPointerCapture(e.pointerId)}catch(_){}});
-  t.addEventListener('pointermove',function(e){if(!drag)return;
-    if(!axis){var dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx<6&&dy<6)return;axis=dx>dy?1:2}
+  function down(cx,cy){drag=true;axis=0;sx=lx=cx;sy=cy;bx=x;vel=0;t.classList.add('drag')}
+  function move(cx,cy,e){if(!drag)return;
+    if(!axis){var dx=Math.abs(cx-sx),dy=Math.abs(cy-sy);if(dx<6&&dy<6)return;axis=dx>dy?1:2}
     if(axis===2){end();return}
-    vel=(e.clientX-lx)*0.6;lx=e.clientX;x=bx+(e.clientX-sx);pos()});
-  function end(){if(!drag)return;drag=false;t.classList.remove('drag');hold=performance.now()+2500}
-  t.addEventListener('pointerup',end);t.addEventListener('pointercancel',end);t.addEventListener('lostpointercapture',end);
+    if(e&&e.cancelable)e.preventDefault();
+    vel=(cx-lx)*0.6;lx=cx;x=bx+(cx-sx);pos()}
+  function end(){if(!drag)return;drag=false;axis=0;t.classList.remove('drag');hold=performance.now()+900}
+  t.addEventListener('touchstart',function(e){var p=e.touches[0];down(p.clientX,p.clientY)},{passive:true});
+  t.addEventListener('touchmove',function(e){var p=e.touches[0];move(p.clientX,p.clientY,e)},{passive:false});
+  t.addEventListener('touchend',end);t.addEventListener('touchcancel',end);
+  t.addEventListener('mousedown',function(e){e.preventDefault();down(e.clientX,e.clientY)});
+  window.addEventListener('mousemove',function(e){if(drag)move(e.clientX,e.clientY,null)});
+  window.addEventListener('mouseup',end);
 });
 </script>
 <div id="pop" style="display:none;position:fixed;inset:0;background:rgba(5,12,24,.78);z-index:999;align-items:center;justify-content:center;padding:18px">
