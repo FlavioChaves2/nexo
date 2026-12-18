@@ -70,7 +70,7 @@ rep("Essa tabela ajuda você a encontrar o serviço, escolher a faixa certa e so
 # ---------- O QUE VOCÊ ENCONTRA ----------
 rep("O que você encontra na Tabela de Preços 2027 do Técnico de Instalação", "O que você encontra no Ateliê de Festa")
 rep('src="/tabela-tecnico/kit/tecnico.webp?v=5" alt="Técnico segurando a Tabela de Preços 2027" width="1000" height="1000"',
-    'src="/atelie/atelie-mesa.webp" alt="Ficha de marcação da barra na bancada do ateliê" width="1536" height="1024"')
+    'src="/atelie/costureira.webp" alt="Costureira segurando o Ateliê de Festa" width="1024" height="1024"')
 rep("Mais de 150 serviços organizados por categoria", "90 fichas organizadas em 8 cadernos")
 rep("Localize o serviço que vai orçar dentro de CFTV, alarme, cerca elétrica, interfone, fibra óptica ou redes, sem precisar perguntar em grupo ou procurar preço em vários lugares.",
     "Prova e barra, ajustes de busto, cintura e quadril, alças e decotes, mangas, fechos, tecidos delicados, saia e entrega. Use o índice clicável para ir direto à dúvida da cliente.")
