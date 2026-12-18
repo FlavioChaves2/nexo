@@ -116,8 +116,8 @@ while re.search(MOCK_RE, h):
     sub(MOCK_RE, '<img src="/atelie/box0.webp" alt="Ateliê de Festa: 90 fichas visuais" width="580" height="766" style="max-height:340px;width:auto;margin:0 auto"')
 rep("Tabela de Preços 2027 do Técnico de Instalação</span>", "Ateliê de Festa: 90 fichas visuais</span>")
 rep("Tabela de Preços 2027 do Técnico de Instalação</h4>", "Ateliê de Festa: 90 fichas visuais + 4 bônus</h4>")
-rep('src="/tabela-tecnico/kit/mockup-completo-v4.webp" alt="Plano completo com 4 bônus" width="760" height="503"',
-    'src="/atelie/atelie-kit.webp" alt="Plano completo com 4 bônus" width="1536" height="1024"')
+rep('src="/tabela-tecnico/kit/mockup-completo-v4.webp" alt="Kit completo com 4 bônus" width="760" height="503"',
+    'src="/atelie/atelie-kit.webp" alt="Kit completo com 4 bônus" width="1536" height="1024"')
 sub(r'(<a href=")https://app\.zuptos\.com\.br/checkout/448aadb3dfff3ed5(" data-plan="basico")', r'\1#pricing\2')
 sub(r'(<a href=")https://app\.zuptos\.com\.br/checkout/980d8c423310824e(" data-plan="completo")', r'\1#pricing\2')
 rep("<p>As páginas que você viu acima são do próprio material. PDF para celular e para imprimir.</p>",
@@ -179,3 +179,20 @@ sub(r'<script>\s*\(function\(\)\{\s*if\(!CHECKOUT\.oferta\)return;.*?</script>\s
 assert "Técnico" not in h and "técnico" not in h.replace("/tabela-tecnico/", ""), [x for x in re.findall(r".{40}[Tt][ée]cnico.{40}", h) if "/tabela-tecnico/" not in x]
 open(OUT, "w", encoding="utf-8").write(h)
 print("ok", len(h))
+
+# ---------- OFERTA ÚNICA DE R$ 10 (decisão de 18/12: manter R$10) ----------
+h = open(OUT, encoding="utf-8").read()
+sub(r'<div class="[^"]*" style="background: hsl\(var\(--lp-nude\)\);.*?(?=<div class="[^"]*"><div class="[^"]*"><span class="[^"]*" style="[^"]*">⭐ Mais Vendido)', '')
+rep("⭐ Mais Vendido", "⭐ Oferta única")
+rep(">Plano Completo</h3>", ">Kit Completo</h3>")
+rep(">R$59,90</p>", ">De R$59,90</p>")
+rep(">R$27,90</span>", ">R$10,00</span>")
+rep("ou 3x de R$9,96 no cartão", "pagamento único · acesso imediato")
+rep("Aproveite enquanto o <br", "Aproveite enquanto o <br")
+h = h.replace("Plano Completo está em", "Kit Completo está em")
+h = h.replace("NO PLANO COMPLETO", "NO KIT DE R$ 10").replace("HOJE: GRÁTIS no Plano Completo", "HOJE: GRÁTIS no Kit de R$ 10")
+h = h.replace("BÔNUS INCLUSO APENAS<br>NO PLANO COMPLETO", "BÔNUS INCLUSO APENAS<br>NESTA OFERTA")
+h = h.replace("value:27.90", "value:10.00").replace("pl==='basico'?17.90:27.90", "10.00")
+assert "R$17,90</span>" not in h and "Plano Básico" not in h
+open(OUT, "w", encoding="utf-8").write(h)
+print("oferta única ok")
