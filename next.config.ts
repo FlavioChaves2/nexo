@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
       // 17/12: a raiz mostra a vitrine dos guias; o marketplace de jogos fica em /marketplace.
       { source: "/", destination: "/inicio/index.html" },
     ], afterFiles: [
+      { source: "/atelie", destination: "/atelie/index.html" },
       { source: "/divulgadores-oyikbtkx", destination: "/divulgadores-oyikbtkx/index.html" },
       // Teste de 15/11: quem clica no anúncio já abre o guia (a página de entrada antiga foi renomeada para entrada.html, senão a Vercel a serve no lugar do guia).
       { source: "/curriculo-europeu", destination: "/curriculo-europeu/guia.html" },
