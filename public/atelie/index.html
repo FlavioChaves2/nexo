@@ -201,7 +201,33 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <script>
 // Links de checkout da Zuptos (um por plano)
 // TODO: colocar os links de checkout do Ateliê (básico e completo). Vazio = o botão leva para os planos.
-var CHECKOUT = { oferta: "", basico: "https://pay.wiapy.com/dnlXPXUPG5o", completo: "https://pay.wiapy.com/o2dIJ9jodJ" };
+</script>
+<style>
+#upx{position:fixed;inset:0;margin:auto;padding:0;width:min(420px,94vw);max-height:94vh;max-height:94dvh;border:2px solid #86ef48;border-radius:20px;background:#0d1b33;color:white;text-align:center;overscroll-behavior:contain}
+#upx::backdrop{background:#000b}
+html:has(#upx[open]){overflow:hidden}
+#upx section{padding:22px 18px 12px}
+#upx button{position:absolute;top:1px;right:2px;width:44px;height:44px;color:white;background:none;border:0;font-size:26px;cursor:pointer}
+#upx h2{font-weight:800;font-size:clamp(20px,5vw,24px);line-height:1.18;margin:12px 0}
+#upx img{width:76%;max-height:23vh;object-fit:contain;margin:auto;display:block}
+#upx p{font-size:15px;line-height:1.4;margin:10px 0}
+#upx a{display:block;padding:14px 4px;font-size:15px;color:white;text-decoration:underline}
+#upx #upx-sim{background:#86ef48;color:#0d1b33;font-weight:800;text-decoration:none;border-radius:10px;box-shadow:0 4px #4f9a22}
+</style>
+<dialog id="upx" aria-labelledby="upx-title" hidden>
+<section>
+<button type="button" aria-label="Fechar oferta" autofocus>×</button>
+<strong style="color:#ff9944;font-size:13px">OFERTA ESPECIAL</strong>
+<h2 id="upx-title">Leve o Kit Completo com os 4 bônus por <span style="color:#86ef48">mais R$ 4,90</span></h2>
+<img src="/atelie/atelie-kit.webp" alt="Ateliê de Festa com 90 fichas e quatro bônus">
+<p>Além das 90 fichas, receba o Kit de Atendimento, a Calculadora de Ajustes, 30 Mensagens para WhatsApp e o Guia de Emergência.</p>
+<p><s>R$ 19,90</s> &nbsp; <b style="font-size:30px;color:#86ef48">R$ 14,90</b> no Pix</p>
+<a id="upx-sim" href="#">SIM, QUERO O COMPLETO</a>
+<a id="upx-nao" href="#">Continuar com o Básico por R$ 10,00</a>
+</section>
+</dialog>
+<script>
+var CHECKOUT = { oferta: "https://pay.wiapy.com/VMD6DqXvAk", basico: "https://pay.wiapy.com/dnlXPXUPG5o", completo: "https://pay.wiapy.com/o2dIJ9jodJ" };
 (function(){
   var CK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ';
   var P='<path d="M20 6 9 17l-5-5"></path></svg>';
@@ -276,6 +302,27 @@ if('IntersectionObserver' in window){
           ['faq',function(){px('trackCustom','ViuFAQ',mix({}))}]];
  map.forEach(function(m){var el=document.getElementById(m[0]);if(!el)return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m[1]();io.disconnect()}})},{threshold:0.25});io.observe(el)});}
+// Oferta opcional para quem escolhe o plano básico
+var dlg=document.getElementById('upx');
+if(dlg && dlg.showModal && CHECKOUT.oferta){
+ var yes=document.getElementById('upx-sim'),no=document.getElementById('upx-nao');
+ dlg.hidden=false;
+ document.addEventListener('click',function(e){
+  var link=e.target.closest('a.buy[data-plan="basico"]');
+  if(!link||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  var offer=new URL(CHECKOUT.oferta);
+  [location.href,link.href].forEach(function(src){
+   new URL(src).searchParams.forEach(function(v,k){if(v&&/^(utm_.*|src|sck|fbclid|xcod|subid\d*)$/i.test(k))offer.searchParams.set(k,v)});
+  });
+  no.href=link.href;yes.href=offer.href;
+  dlg.showModal();e.preventDefault();
+  px('trackCustom','ViuOfertaCompleto',mix({value:14.90}));
+ });
+ dlg.querySelector('button').onclick=function(){dlg.close()};
+ dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+ yes.onclick=function(){px('trackCustom','AceitouOfertaCompleto',mix({value:14.90}));dlg.close()};
+ no.onclick=function(){px('trackCustom','RecusouOfertaCompleto',mix({value:10}));dlg.close()};
+}
 // cliques
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.buy,.buy,[data-plan]');
  if(b){var pl=b.getAttribute('data-plan')||'topo';var v=10.00;
