@@ -227,6 +227,16 @@ html:has(#upx[open]){overflow:hidden}
 </section>
 </dialog>
 <script>
+function atelieTracking(base,decorated){
+ try{
+  var u=new URL(base),q=new URLSearchParams(location.search);
+  function copy(v,k){if(v&&/^(utm_[a-z0-9_]+|src|sck|fbclid|xcod|subid\d*)$/i.test(k))u.searchParams.set(k,v)}
+  q.forEach(copy);
+  if(decorated)new URL(decorated).searchParams.forEach(copy);
+  if(q.get('fbclid'))u.searchParams.set('fbclid',q.get('fbclid'));
+  return u.href;
+ }catch(e){return base}
+}
 var CHECKOUT = { oferta: "https://pay.wiapy.com/VMD6DqXvAk", basico: "https://pay.wiapy.com/dnlXPXUPG5o", completo: "https://pay.wiapy.com/o2dIJ9jodJ" };
 (function(){
   var CK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ';
@@ -251,8 +261,7 @@ var CHECKOUT = { oferta: "https://pay.wiapy.com/VMD6DqXvAk", basico: "https://pa
   fq.innerHTML=faq.map(function(f){return '<div class="faq-item rounded-[14px] overflow-hidden transition-all duration-300" style="background-color: hsl(var(--lp-white)); box-shadow: 0 2px 10px hsl(var(--lp-dark) / 0.06); border: 1px solid hsl(var(--lp-accent) / 0.12);"><button type="button" class="w-full flex items-center justify-between p-[16px] md:p-[18px] text-left cursor-pointer" style="background:none;border:0"><span class="text-[16px] md:text-[20px] pr-4" style="font-weight: 600; color: hsl(var(--lp-black));">'+esc(f[0])+'</span><div class="faq-ic flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300" style="background-color: hsl(var(--lp-accent) / 0.1);">'+PLUS+MINUS+'</div></button><div class="faq-a px-[16px] md:px-[18px] pb-[16px] md:pb-[18px]"><p class="text-[15px] md:text-[17px] leading-relaxed" style="font-weight: 400; color: hsl(var(--lp-muted));">'+esc(f[1])+'</p></div></div>'}).join('');
   fq.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var it=b.parentNode,open=it.classList.contains('open');[].forEach.call(fq.children,function(x){x.classList.remove('open')});if(!open)it.classList.add('open')});
   // Checkout com UTMs
-  function withUtm(base){try{var u=new URL(base),q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(function(p){var v=q.get(p);if(v)u.searchParams.set(p,v)});return u.toString()}catch(e){return base}}
-  [].forEach.call(document.querySelectorAll('.buy'),function(b){var url=CHECKOUT[b.getAttribute('data-plan')];if(url)b.href=withUtm(url)});
+  [].forEach.call(document.querySelectorAll('.buy'),function(b){var url=CHECKOUT[b.getAttribute('data-plan')];if(url)b.href=atelieTracking(url)});
   // Carrossel contínuo (igual ao modelo: faixa rodando sozinha, várias páginas visíveis)
   try{
     var tr=document.getElementById('track'),orig=[].slice.call(tr.children);
@@ -273,7 +282,8 @@ var CHECKOUT = { oferta: "https://pay.wiapy.com/VMD6DqXvAk", basico: "https://pa
 /* Clarity: etiqueta da página + eventos de funil */
 (function(){function ev(n){try{window.clarity&&clarity('event',n)}catch(e){}}
 try{clarity('set','pagina','atelie');var q=new URLSearchParams(location.search);['utm_campaign','utm_content'].forEach(function(k){var v=q.get(k);if(v)clarity('set',k,v.split('|')[0])})}catch(e){}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.buy,.buy');if(b){var pl=b.getAttribute('data-plan')||'';ev('clique_checkout');if(pl)ev('clique_plano_'+pl)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.buy');if(b)ev('clique_plano_'+b.getAttribute('data-plan'));
+if(e.target.closest&&e.target.closest('a[href="#pricing"]'))ev('clique_ver_planos');
 var f=e.target.closest&&e.target.closest('.faq-item');if(f)ev('abriu_faq')},true);
 if('IntersectionObserver' in window){[['bonus-grid','viu_bonus'],['pricing','viu_planos'],['faq','viu_faq']].forEach(function(x){var el=document.getElementById(x[0]);if(!el)return;var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev(x[1]);o.disconnect()}},{threshold:.3});o.observe(el)})}})();
 </script>
@@ -310,24 +320,36 @@ if(dlg && dlg.showModal && CHECKOUT.oferta){
  document.addEventListener('click',function(e){
   var link=e.target.closest('a.buy[data-plan="basico"]');
   if(!link||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  var offer=new URL(CHECKOUT.oferta);
-  [location.href,link.href].forEach(function(src){
-   new URL(src).searchParams.forEach(function(v,k){if(v&&/^(utm_.*|src|sck|fbclid|xcod|subid\d*)$/i.test(k))offer.searchParams.set(k,v)});
-  });
-  no.href=link.href;yes.href=offer.href;
+  no.href=atelieTracking(link.href,link.href);
+  yes.href=atelieTracking(CHECKOUT.oferta,link.href);
   dlg.showModal();e.preventDefault();
+  clarityEvent('viu_oferta_completo');
   px('trackCustom','ViuOfertaCompleto',mix({value:14.90}));
  });
- dlg.querySelector('button').onclick=function(){dlg.close()};
- dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+ dlg.querySelector('button').onclick=function(){dismissOffer()};
+ dlg.onclick=function(e){if(e.target===dlg)dismissOffer()};
+ dlg.oncancel=function(){clarityEvent('fechou_oferta')};
  yes.onclick=function(){px('trackCustom','AceitouOfertaCompleto',mix({value:14.90}));dlg.close()};
  no.onclick=function(){px('trackCustom','RecusouOfertaCompleto',mix({value:10}));dlg.close()};
 }
-// cliques
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.buy,.buy,[data-plan]');
- if(b){var pl=b.getAttribute('data-plan')||'topo';var v=10.00;
-  px('trackCustom','CliqueComprar',mix({plano:pl,value:v}));
-  if(pl!=='topo')px('trackCustom','CliquePlano_'+pl,mix({value:v}));}
+function clarityEvent(n){try{if(window.clarity)window.clarity('event',n)}catch(e){}}
+function dismissOffer(){clarityEvent('fechou_oferta');dlg.close()}
+var prices={basico:10,completo:19.90,oferta:14.90};
+function trackChoice(e){
+ var b=e.target.closest&&e.target.closest('a.buy,#upx-sim,#upx-nao');
+ if(!b)return;
+ var pl=b.id==='upx-sim'?'oferta':b.id==='upx-nao'?'basico':b.getAttribute('data-plan');
+ if(!Object.prototype.hasOwnProperty.call(prices,pl))return;
+ b.href=atelieTracking(b.href,b.href);
+ var details=mix({plano:pl,value:prices[pl]});
+ if(b.matches('a.buy'))px('trackCustom','CliquePlano_'+pl,details);
+ // O básico pode abrir um diálogo. Só conte saída se a navegação não foi cancelada.
+ if(e.defaultPrevented)return;
+ clarityEvent('clique_checkout');clarityEvent('saida_wiapy_'+pl);
+ px('trackCustom','CliqueComprar',details);
+}
+document.addEventListener('click',trackChoice);
+document.addEventListener('click',function(e){
  if(e.target.closest&&e.target.closest('.faq-item'))px('trackCustom','AbriuFAQ',mix({}));
  if(e.target.closest&&e.target.closest('a[href="#pricing"]'))px('trackCustom','CliqueVerPlanos',mix({}));},true);
 })();
