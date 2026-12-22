@@ -174,9 +174,11 @@ footer a{color:var(--cz)}
 .pbox .btn{margin-top:16px}
 .pbox .lk{display:block;margin-top:14px;color:var(--cz);font-size:14px;background:none;border:0;text-decoration:underline;cursor:pointer;width:100%}
 @media(min-width:820px){.planos{grid-template-columns:1fr 1fr;max-width:860px;margin-left:auto;margin-right:auto}.wo{max-width:900px}}
+.urg{background:#d62828;color:#fff;font-weight:800;font-size:13px;text-align:center;padding:12px 10px;text-transform:uppercase;letter-spacing:.3px}
 </style>
 </head>
 <body>
+<div class="urg">⚡ Oferta especial disponível apenas hoje <span id="hoje"></span></div>
 
 <!-- 01 HERO -->
 <section class="hero glow">
@@ -477,5 +479,6 @@ footer a{color:var(--cz)}
  });
 })();
 </script>
+<script>(function(){var d=new Date();document.getElementById("hoje").textContent=("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()})()</script>
 </body>
 </html>
