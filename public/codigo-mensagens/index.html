@@ -468,7 +468,7 @@ footer a{color:var(--cz)}
  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
  document.addEventListener('click',function(e){
   var b=e.target.closest('[data-plano]');if(!b)return;e.preventDefault();var p=b.dataset.plano;
-  if(p==='completo'){ev('SelecaoPlano',{plano:'completo'},1);sair('completo',C.CHECKOUT_COMPLETO,24.9)}
+  if(p==='completo'){ev('SelecaoPlano',{plano:'completo'},1);sair('completo',C.CHECKOUT_COMPLETO,27.9)}
   else if(p==='basico'){ev('SelecaoPlano',{plano:'basico'},1);
    if(C.CHECKOUT_UPGRADE&&!popVisto){popVisto=true;pop.classList.add('on');ev('UpgradeExibido',{},1)}
    else sair('basico',C.CHECKOUT_BASICO,10)}
