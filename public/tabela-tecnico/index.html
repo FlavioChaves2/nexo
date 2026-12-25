@@ -327,5 +327,87 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  m.addEventListener('click',function(e){if(e.target===m)m.style.display='none'});
 })();
 </script>
+<!-- Pop-up de saída: Plano Completo com R$ 5 de desconto (mesmo checkout real de R$ 22,90). Aparece 1x por visita. Não dispara InitiateCheckout ao abrir. -->
+<style>
+.xp{display:none;position:fixed;inset:0;z-index:10000;background:rgba(6,14,28,.78);align-items:center;justify-content:center;padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.xp.on{display:flex;animation:xpf .2s ease-out}
+.xp,.xp *{box-sizing:border-box;font-family:Montserrat,Inter,Lato,system-ui,sans-serif}
+.xp-c{position:relative;margin:auto;width:100%;max-width:410px;background:#fff;border-radius:20px;overflow:hidden;text-align:center;color:#0d1b33;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.xp.on .xp-c{animation:xpu .28s cubic-bezier(.2,.8,.3,1)}
+.xp-h{background:#254774;color:#fff;padding:22px 46px 18px}
+.xp-h small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-bottom:6px}
+.xp-h h2{margin:0;font-size:25px;line-height:1.14;font-weight:800;color:#fff}
+.xp-h h2 b{color:#86ef48;font-weight:800;white-space:nowrap}
+.xp-x{position:absolute;top:6px;right:6px;width:44px;height:44px;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.xp-b{padding:14px 20px 18px}
+.xp-b img{display:block;width:68%;max-width:230px;height:auto;margin:0 auto 8px}
+.xp-b p{margin:0 0 10px;font-size:14.5px;line-height:1.42;font-weight:500;color:#3a4660}
+.xp-p{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:12px;white-space:nowrap}
+.xp-p s{font-size:17px;font-weight:600;color:#6b7486}
+.xp-p strong{font-size:38px;line-height:1;font-weight:800;color:#15803d}
+.xp-go{display:block;background:#86ef48;color:#0b1a08!important;font-size:17px;font-weight:800;border-radius:10px;padding:16px 10px;text-decoration:none;box-shadow:0 4px 0 #4f9a22}
+.xp-go:active{transform:translateY(2px);box-shadow:0 2px 0 #4f9a22}
+.xp-g{margin-top:14px;font-size:12.5px;font-weight:600;color:#4b566b}
+.xp-n{display:inline-block;margin-top:4px;padding:11px 14px;background:none;border:0;color:#5b6579;font-size:14px;font-weight:500;text-decoration:underline;cursor:pointer}
+.xp :focus-visible{outline:3px solid #ff7a00;outline-offset:2px}
+@media(max-height:620px){.xp-b img{width:44%}.xp-h{padding-top:16px;padding-bottom:12px}.xp-h h2{font-size:21px}}
+@keyframes xpf{from{opacity:0}}@keyframes xpu{from{transform:translateY(18px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.xp.on,.xp.on .xp-c{animation:none}}
+</style>
+<div id="xp" class="xp" role="dialog" aria-modal="true" aria-labelledby="xp-t">
+ <div class="xp-c" id="xp-c" tabindex="-1" style="outline:none">
+  <div class="xp-h"><small>Antes de você sair</small><h2 id="xp-t">Leve o Plano Completo com <b>R$ 5 de desconto</b></h2></div>
+  <button type="button" class="xp-x" id="xp-x" aria-label="Fechar">&times;</button>
+  <div class="xp-b">
+   <img data-src="/tabela-tecnico/kit/mockup-completo-v4.webp" width="760" height="503" alt="Plano Completo com os 4 bônus">
+   <p>A tabela com +150 serviços, o Mapa Mental de Diagnóstico e os 4 bônus.</p>
+   <div class="xp-p"><s>R$ 27,90</s><strong>R$ 22,90</strong></div>
+   <a id="xp-go" class="xp-go" href="#">QUERO COM DESCONTO</a>
+   <div class="xp-g">Recebe na hora no WhatsApp e e-mail<br>15 dias de garantia</div>
+   <button type="button" class="xp-n" id="xp-n">Agora não, obrigado</button>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+ if(!CHECKOUT.oferta)return;
+ var $=function(i){return document.getElementById(i)},m=$('xp'),go=$('xp-go'),upx=$('upx'),pronto=false,foco=null;
+ var S={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+ var mem=false;
+ function utm(b){try{var u=new URL(b),q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(function(k){var v=q.get(k);if(v)u.searchParams.set(k,v)});return u.toString()}catch(e){return b}}
+ function f(n,p){try{fbq('trackCustom',n,p||{})}catch(e){} try{window.clarity&&clarity('event',n)}catch(e){}}
+ function aberto(){return m.classList.contains('on')}
+ function upxAberto(){return upx&&upx.style.display==='flex'}
+ // já viu, já aceitou ou já recusou esta mesma oferta: não insiste
+ function feito(){return mem||S.get('xp_visto')||S.get('xp_fim')}
+ function img(){var i=m.querySelector('img');if(!i.src)i.src=i.getAttribute('data-src')}
+ function abrir(origem){
+  if(feito()||aberto()||upxAberto())return false;
+  mem=true;S.set('xp_visto','1');img();go.href=utm(CHECKOUT.oferta);
+  foco=document.activeElement;m.classList.add('on');document.documentElement.style.overflow='hidden';
+  $('xp-c').focus({preventScroll:true});f('ViuPopupSaida',{origem:origem,value:22.90,currency:'BRL'});return true}
+ function fechar(){m.classList.remove('on');document.documentElement.style.overflow='';try{foco&&foco.focus({preventScroll:true})}catch(e){}}
+ $('xp-x').addEventListener('click',fechar);$('xp-n').addEventListener('click',function(){f('RecusouPopupSaida');fechar()});
+ m.addEventListener('click',function(e){if(e.target===m)fechar()});
+ document.addEventListener('keydown',function(e){if(!aberto())return;if(e.key==='Escape')return fechar();
+  if(e.key==='Tab'){var a=[$('xp-x'),go,$('xp-n')],i=a.indexOf(document.activeElement);e.preventDefault();a[(i+(e.shiftKey?-1:1)+3)%3].focus()}});
+ go.addEventListener('click',function(){S.set('xp_fim','1');f('AceitouPopupSaida',{value:22.90,currency:'BRL'})});
+ ['upx-sim','upx-nao'].forEach(function(i){var e=$(i);e&&e.addEventListener('click',function(){S.set('xp_fim','1')})});
+ // foi ao checkout do Completo e voltou sem comprar
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a.buy[data-plan="completo"]'))S.set('xp_ck','1')},true);
+ window.addEventListener('pageshow',function(){if(S.get('xp_ck')&&!feito())setTimeout(function(){abrir('voltou_checkout')},700)});
+ // computador: mouse saindo pelo topo da janela
+ document.documentElement.addEventListener('mouseleave',function(e){if(pronto&&e.clientY<=0)abrir('mouse')});
+ // celular: botão voltar. Chamado pelo protótipo para o pixel não contar outro PageView
+ var H=window.history,HP=History.prototype;
+ function estado(v){var o={},s=H.state;if(s&&typeof s==='object')for(var k in s)o[k]=s[k];o.xp=v;return o}
+ function armar(){try{if(H.state&&H.state.xp)return;HP.replaceState.call(H,estado('base'),'',location.href);HP.pushState.call(H,estado('topo'),'',location.href)}catch(e){}}
+ window.addEventListener('popstate',function(e){
+  if(!e.state||e.state.xp!=='base')return;
+  if(upxAberto()){upx.style.display='none';try{HP.pushState.call(H,estado('topo'),'',location.href)}catch(x){}return}
+  if(aberto()||!abrir('voltar'))H.back()});
+ setTimeout(function(){pronto=true;img();if(!feito())armar()},4000);
+})();
+</script>
 </body>
 </html>
