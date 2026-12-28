@@ -50,13 +50,11 @@ h1{font-size:31px;font-weight:800;max-width:860px;margin:0 auto}
 .para{font-weight:700;max-width:620px;margin:24px auto 0}
 /* carrossel */
 .car{position:relative;margin-top:26px}
-.trk{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 13vw 26px;scrollbar-width:none}
+.trk{display:flex;gap:16px;overflow-x:auto;padding:8px 13vw 26px;scrollbar-width:none}
 .trk::-webkit-scrollbar{display:none}
-.trk figure{flex:0 0 74vw;max-width:360px;scroll-snap-align:center}
+.trk figure{flex:0 0 74vw;max-width:360px}
 .trk img{width:100%;border-radius:14px;box-shadow:0 10px 26px rgba(9,56,64,.26)}
 .trk figcaption{text-align:center;font-weight:700;margin-top:12px;font-size:17px}
-.nav{display:flex;justify-content:center;gap:16px}
-.nav button{width:56px;height:56px;border-radius:50%;border:0;background:var(--n);color:#fff;font-size:26px;cursor:pointer}
 /* cartões */
 .gr{display:grid;gap:16px;margin-top:28px}
 .cx{background:#fff;border-radius:16px;padding:20px;border:1px solid #d8e6e8;color:var(--tx)}
@@ -129,7 +127,7 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 <figure><img src="/limpeza-computador/kit/pag-50.webp" width="900" height="1273" loading="lazy" alt="Ficha Desligue o início automático"><figcaption>Veja o que abre sozinho</figcaption></figure>
 <figure><img src="/limpeza-computador/kit/pag-59.webp" width="900" height="1273" loading="lazy" alt="Ficha Aviso falso de vírus"><figcaption>Feche o aviso falso</figcaption></figure>
 <figure><img src="/limpeza-computador/kit/pag-90.webp" width="900" height="1273" loading="lazy" alt="Ficha Está esquentando?"><figcaption>Saiba quando não é sujeira</figcaption></figure>
-</div><div class="nav"><button type="button" id="ant" aria-label="Página anterior">‹</button><button type="button" id="pro" aria-label="Próxima página">›</button></div></div>
+</div></div>
 </section>
 
 <!-- 4 O QUE VOCÊ ENCONTRA -->
@@ -227,9 +225,20 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
   var u=CHECKOUT[b.getAttribute('data-plan')];
   if(!u){b.addEventListener('click',function(e){e.preventDefault();av.style.display='block';setTimeout(function(){av.style.display='none'},3500)});return}
   var x=new URL(u);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(function(k){if(q.get(k))x.searchParams.set(k,q.get(k))});b.href=x.toString()});
- var t=document.getElementById('trk');
- function ir(s){var f=t.children,p=f[1].offsetLeft-f[0].offsetLeft,m=t.scrollWidth-t.clientWidth,n=t.scrollLeft+s*p;if(s>0&&t.scrollLeft>=m-5)n=0;if(s<0&&t.scrollLeft<=5)n=m;t.scrollTo({left:n,behavior:'smooth'})}
- document.getElementById('ant').onclick=function(){ir(-1)};document.getElementById('pro').onclick=function(){ir(1)};
+ // Carrossel: passa sozinho em volta contínua; para ao tocar e volta depois
+ var t=document.getElementById('trk'),n=t.children.length,pos=0,ult=null,ate=0,toque=false,mouse=false,VEL=matchMedia('(prefers-reduced-motion: reduce)').matches?0:.08;
+ [].slice.call(t.children).forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';t.appendChild(c)});
+ function volta(){return t.children[n].offsetLeft-t.children[0].offsetLeft}
+ function pausa(ms){ate=Math.max(ate,performance.now()+ms)}
+ function anda(a){var dt=ult==null?0:Math.min(a-ult,50);ult=a;
+  if(toque||mouse||a<ate)pos=t.scrollLeft;
+  else{var w=volta();pos+=VEL*dt;if(w>0&&pos>=w)pos-=w;t.scrollLeft=pos}
+  requestAnimationFrame(anda)}
+ requestAnimationFrame(anda);
+ t.addEventListener('touchstart',function(){toque=true},{passive:true});
+ ['touchend','touchcancel'].forEach(function(e){t.addEventListener(e,function(){toque=false;pausa(2000)},{passive:true})});
+ t.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)mouse=true});t.addEventListener('mouseleave',function(){mouse=false});
+ t.addEventListener('wheel',function(){pausa(2000)},{passive:true});
 })();
 </script>
 </body>
