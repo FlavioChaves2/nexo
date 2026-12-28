@@ -10,8 +10,8 @@
 <meta property="og:title" content="Mapa da Limpeza do Computador">
 <meta property="og:description" content="50 fichas visuais para Windows 10 e 11. Veja onde clicar e o que pode apagar.">
 <meta property="og:image" content="/limpeza-computador/kit/og.jpg">
-<link rel="icon" type="image/png" href="/limpeza-computador/kit/icone.png">
-<link rel="preload" as="image" href="/limpeza-computador/kit/mockup-760.webp" imagesrcset="/limpeza-computador/kit/mockup-760.webp 760w, /limpeza-computador/kit/mockup.webp 1400w" imagesizes="(max-width:700px) 94vw, 620px" fetchpriority="high">
+<link rel="icon" type="image/png" href="/limpeza-computador/kit/icone.png?v=3">
+<link rel="preload" as="image" href="/limpeza-computador/kit/mockup-760.webp?v=3" imagesrcset="/limpeza-computador/kit/mockup-760.webp?v=3 760w, /limpeza-computador/kit/mockup-1000.webp?v=3 1000w" imagesizes="(max-width:700px) 80vw, 620px" fetchpriority="high">
 <script>
 /* CONFIGURAR ANTES DE PUBLICAR: links da Zuptos e pixel da UTMify SÓ desta oferta */
 var CHECKOUT={basico:"",completo:""};
@@ -49,11 +49,10 @@ h1{font-size:31px;font-weight:800;max-width:860px;margin:0 auto}
 .hero .lis{max-width:520px;margin:26px auto}
 .para{font-weight:700;max-width:620px;margin:24px auto 0}
 /* carrossel */
-.car{position:relative;margin-top:26px}
-.trk{display:flex;gap:16px;overflow-x:auto;padding:8px 13vw 26px;scrollbar-width:none}
-.trk::-webkit-scrollbar{display:none}
-.trk figure{flex:0 0 74vw;max-width:360px}
-.trk img{width:100%;border-radius:14px;box-shadow:0 10px 26px rgba(9,56,64,.26)}
+.car{position:relative;margin-top:26px;overflow:hidden}
+.trk{display:flex;gap:16px;width:max-content;padding:8px 13vw 26px;will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.trk figure{flex:0 0 auto;width:74vw;max-width:360px}
+.trk img{width:100%;pointer-events:none;border-radius:14px;box-shadow:0 10px 26px rgba(9,56,64,.26)}
 .trk figcaption{text-align:center;font-weight:700;margin-top:12px;font-size:17px}
 /* cartões */
 .gr{display:grid;gap:16px;margin-top:28px}
@@ -73,7 +72,7 @@ h1{font-size:31px;font-weight:800;max-width:860px;margin:0 auto}
 .pl{display:grid;gap:30px;margin:32px auto 0;max-width:860px;align-items:start}
 .pc{background:#fff;border:2px solid #c9dadd;border-radius:20px;padding:26px 20px;position:relative}
 .pc.top{border:3px solid var(--g);box-shadow:0 18px 44px rgba(9,56,64,.18);order:-1}
-.fl{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--g);color:#fff;font-size:15px;font-weight:800;border-radius:99px;padding:6px 18px}
+.fl{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gs);color:#fff;font-size:15px;font-weight:800;border-radius:99px;padding:6px 18px}
 .pc h3{font-size:24px;text-align:center}.pc .m{max-width:min(100%,360px);margin:14px auto 6px;background:var(--n);border-radius:14px;padding:10px}
 .vl{text-align:center;font-weight:800;font-size:54px;line-height:1.1;color:var(--gs);margin:16px 0 2px}.vl small{font-size:24px}
 .un{text-align:center;color:var(--mu);font-size:16px;margin-bottom:18px}
@@ -87,7 +86,7 @@ summary:after{content:"+";position:absolute;right:18px;top:50%;transform:transla
 details p{padding:0 18px 18px;color:var(--mu)}
 footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding:34px 20px}footer p{max-width:700px;margin:0 auto 12px}footer a{color:#fff}
 #av{position:fixed;left:16px;right:16px;bottom:20px;max-width:460px;margin:auto;background:#2d2300;color:#fff;border-radius:12px;padding:14px 18px;text-align:center;display:none;z-index:9}
-@media(min-width:760px){section{padding:76px 32px}h1{font-size:48px}h2{font-size:38px}.hero{padding-top:40px}.hero .p{font-size:22px}.gr.d2,.pl{grid-template-columns:1fr 1fr}.gr.d3{grid-template-columns:repeat(3,1fr)}.enc{grid-template-columns:380px 1fr}.trk figure{flex-basis:320px}.trk{padding-left:32px;padding-right:32px}.pc.top{order:0}.rec{padding:34px}.gar{grid-template-columns:200px 1fr;text-align:left;justify-items:start}.gar h2{text-align:left}.lis.d2{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){section{padding:76px 32px}h1{font-size:48px}h2{font-size:38px}.hero{padding-top:40px}.hero .p{font-size:22px}.gr.d2,.pl{grid-template-columns:1fr 1fr}.gr.d3{grid-template-columns:repeat(3,1fr)}.enc{grid-template-columns:380px 1fr}.trk figure{width:320px}.trk{padding-left:32px;padding-right:32px}.pc.top{order:0}.rec{padding:34px}.gar{grid-template-columns:200px 1fr;text-align:left;justify-items:start}.gar h2{text-align:left}.lis.d2{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -101,7 +100,7 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 <span class="sel">Mapa da Limpeza do Computador</span>
 <h1>Notebook lento ou disco cheio? <span class="am">Veja onde clicar e o que pode apagar sem medo</span></h1>
 <p class="p">São 50 fichas com a tela desenhada e o passo a passo numerado, para Windows&nbsp;10&nbsp;e&nbsp;11.</p>
-<img class="m" src="/limpeza-computador/kit/mockup-760.webp" srcset="/limpeza-computador/kit/mockup-760.webp 760w, /limpeza-computador/kit/mockup.webp 1400w" sizes="(max-width:700px) 94vw, 620px" width="1400" height="984" fetchpriority="high" alt="Capa e páginas do Mapa da Limpeza do Computador">
+<img class="m" src="/limpeza-computador/kit/mockup-760.webp?v=3" srcset="/limpeza-computador/kit/mockup-760.webp?v=3 760w, /limpeza-computador/kit/mockup-1000.webp?v=3 1000w" sizes="(max-width:700px) 80vw, 620px" width="1400" height="984" fetchpriority="high" alt="Capa e páginas do Mapa da Limpeza do Computador">
 <a class="btn" href="#planos">QUERO O MAPA DA LIMPEZA</a>
 <p class="nota">Você recebe o PDF por WhatsApp e e-mail após a confirmação do pagamento.</p>
 <ul class="lis">
@@ -116,23 +115,23 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 <!-- 3 PÁGINAS POR DENTRO -->
 <section style="padding-left:0;padding-right:0">
 <div style="padding:0 20px"><h2>Você olha a ficha e repete no seu computador</h2><p class="sub">Estas são páginas reais do guia. O amarelo mostra onde clicar.</p></div>
-<div class="car"><div class="trk" id="trk" tabindex="0" aria-label="Páginas do guia">
-<figure><img src="/limpeza-computador/kit/pag-03.webp" width="900" height="1273" loading="lazy" alt="Mapa dos sintomas"><figcaption>Comece pelo sintoma</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-05.webp" width="900" height="1273" loading="lazy" alt="O que os selos indicam"><figcaption>Entenda os avisos</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-08.webp" width="900" height="1273" loading="lazy" alt="Ficha Veja quanto espaço sobra"><figcaption>Veja quanto espaço sobra</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-13.webp" width="900" height="1273" loading="lazy" alt="Ficha Mapa das pastas"><figcaption>Saiba onde não mexer</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-18.webp" width="900" height="1273" loading="lazy" alt="Ficha Arquivos temporários"><figcaption>Revise antes de apagar</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-25.webp" width="900" height="1273" loading="lazy" alt="Ficha Ache os arquivos grandes"><figcaption>Ache o que ocupa espaço</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-35.webp" width="900" height="1273" loading="lazy" alt="Ficha Descubra o que está pesando"><figcaption>Descubra o que está pesando</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-50.webp" width="900" height="1273" loading="lazy" alt="Ficha Desligue o início automático"><figcaption>Veja o que abre sozinho</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-59.webp" width="900" height="1273" loading="lazy" alt="Ficha Aviso falso de vírus"><figcaption>Feche o aviso falso</figcaption></figure>
-<figure><img src="/limpeza-computador/kit/pag-90.webp" width="900" height="1273" loading="lazy" alt="Ficha Está esquentando?"><figcaption>Saiba quando não é sujeira</figcaption></figure>
+<div class="car"><div class="trk" id="trk" aria-label="Páginas do guia">
+<figure><img src="/limpeza-computador/kit/pag-03-600.webp?v=3" srcset="/limpeza-computador/kit/pag-03-600.webp?v=3 600w, /limpeza-computador/kit/pag-03.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Mapa dos sintomas"><figcaption>Comece pelo sintoma</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-05-600.webp?v=3" srcset="/limpeza-computador/kit/pag-05-600.webp?v=3 600w, /limpeza-computador/kit/pag-05.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="O que os selos indicam"><figcaption>Entenda os avisos</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-08-600.webp?v=3" srcset="/limpeza-computador/kit/pag-08-600.webp?v=3 600w, /limpeza-computador/kit/pag-08.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Veja quanto espaço sobra"><figcaption>Veja quanto espaço sobra</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-13-600.webp?v=3" srcset="/limpeza-computador/kit/pag-13-600.webp?v=3 600w, /limpeza-computador/kit/pag-13.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Mapa das pastas"><figcaption>Saiba onde não mexer</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-18-600.webp?v=3" srcset="/limpeza-computador/kit/pag-18-600.webp?v=3 600w, /limpeza-computador/kit/pag-18.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Arquivos temporários"><figcaption>Revise antes de apagar</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-25-600.webp?v=3" srcset="/limpeza-computador/kit/pag-25-600.webp?v=3 600w, /limpeza-computador/kit/pag-25.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Ache os arquivos grandes"><figcaption>Ache o que ocupa espaço</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-35-600.webp?v=3" srcset="/limpeza-computador/kit/pag-35-600.webp?v=3 600w, /limpeza-computador/kit/pag-35.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Descubra o que está pesando"><figcaption>Descubra o que está pesando</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-50-600.webp?v=3" srcset="/limpeza-computador/kit/pag-50-600.webp?v=3 600w, /limpeza-computador/kit/pag-50.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Desligue o início automático"><figcaption>Veja o que abre sozinho</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-59-600.webp?v=3" srcset="/limpeza-computador/kit/pag-59-600.webp?v=3 600w, /limpeza-computador/kit/pag-59.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Aviso falso de vírus"><figcaption>Feche o aviso falso</figcaption></figure>
+<figure><img src="/limpeza-computador/kit/pag-90-600.webp?v=3" srcset="/limpeza-computador/kit/pag-90-600.webp?v=3 600w, /limpeza-computador/kit/pag-90.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha Está esquentando?"><figcaption>Saiba quando não é sujeira</figcaption></figure>
 </div></div>
 </section>
 
 <!-- 4 O QUE VOCÊ ENCONTRA -->
 <section class="cl"><div class="in"><h2>O que você encontra no Mapa da Limpeza</h2>
-<div class="enc"><img src="/limpeza-computador/kit/pag-13.webp" width="900" height="1273" loading="lazy" alt="Ficha que mostra as pastas em que não se deve mexer">
+<div class="enc"><img src="/limpeza-computador/kit/pag-13-600.webp?v=3" srcset="/limpeza-computador/kit/pag-13-600.webp?v=3 600w, /limpeza-computador/kit/pag-13.webp?v=3 900w" sizes="(max-width:759px) 55vw, 320px" width="900" height="1273" loading="lazy" alt="Ficha que mostra as pastas em que não se deve mexer">
 <div class="gr">
 <div class="cx"><h3>Um mapa por sintoma</h3><p>Disco cheio, travando, demora para ligar, propaganda, internet lenta ou esquentando. Toque no número e abra a ficha.</p></div>
 <div class="cx"><h3>A tela com o lugar do clique</h3><p>Os passos são numerados e o botão certo aparece em amarelo. Quando o caminho muda, há uma tela para o Windows 10 e outra para o 11.</p></div>
@@ -156,7 +155,7 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 
 <!-- 7 TUDO O QUE VAI RECEBER -->
 <section class="cl"><div class="in nar"><h2>Tudo o que você vai receber</h2>
-<div class="rec"><img class="m" src="/limpeza-computador/kit/mockup-760.webp" width="1400" height="984" loading="lazy" alt="Mapa da Limpeza do Computador">
+<div class="rec"><img class="m" src="/limpeza-computador/kit/mockup-760.webp?v=3" width="1400" height="984" loading="lazy" alt="Mapa da Limpeza do Computador">
 <ul class="lis">
 <li>50 fichas visuais em 94 páginas, em PDF</li>
 <li>Mapa dos sintomas com links para as fichas</li>
@@ -174,10 +173,10 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 <!-- 8 BÔNUS -->
 <section class="esc" id="bonus"><div class="in"><h2>No plano completo, você leva <span class="am">mais 4 bônus</span></h2>
 <div class="gr d2">
-<div class="bo" style="--k:#c8203a"><img src="/limpeza-computador/kit/b1.webp?v=2" width="1000" height="640" loading="lazy" alt="Pôster Pode apagar ou não mexa"><div><span class="tg">Bônus 1</span><h3>Pode Apagar ou Não Mexa?</h3><p>Uma página para imprimir e deixar ao lado do computador, com o que pode limpar e as pastas que deve preservar.</p></div></div>
-<div class="bo" style="--k:#b45309"><img src="/limpeza-computador/kit/b2.webp?v=2" width="1000" height="640" loading="lazy" alt="Páginas da Rotina de 10 minutos"><div><span class="tg">Bônus 2</span><h3>Rotina de 10 Minutos</h3><p>Cinco passos para repetir uma vez por mês e um calendário para marcar, para o disco não encher de novo sem você perceber.</p></div></div>
-<div class="bo" style="--k:#1d5fa8"><img src="/limpeza-computador/kit/b3.webp?v=2" width="1000" height="640" loading="lazy" alt="Páginas do Mapa do Google cheio"><div><span class="tg">Bônus 3</span><h3>Mapa do Google Cheio</h3><p>Dez fichas para achar o que ocupa espaço no Gmail, no Google Fotos e no Drive, com aviso antes de apagar.</p></div></div>
-<div class="bo" style="--k:#6d3fa9"><img src="/limpeza-computador/kit/b4.webp?v=2" width="1000" height="640" loading="lazy" alt="Páginas do Vale consertar ou trocar"><div><span class="tg">Bônus 4</span><h3>Vale Consertar ou Trocar?</h3><p>Um caminho de sim ou não, uma tabela para comparar três orçamentos e 12 perguntas para fazer ao técnico.</p></div></div>
+<div class="bo" style="--k:#c8203a"><img src="/limpeza-computador/kit/b1-720.webp?v=3" srcset="/limpeza-computador/kit/b1-720.webp?v=3 720w, /limpeza-computador/kit/b1.webp?v=3 1000w" sizes="(max-width:759px) 72vw, 520px" width="1000" height="640" loading="lazy" alt="Pôster Pode apagar ou não mexa"><div><span class="tg">Bônus 1</span><h3>Pode Apagar ou Não Mexa?</h3><p>Uma página para imprimir e deixar ao lado do computador, com o que pode limpar e as pastas que deve preservar.</p></div></div>
+<div class="bo" style="--k:#b45309"><img src="/limpeza-computador/kit/b2-720.webp?v=3" srcset="/limpeza-computador/kit/b2-720.webp?v=3 720w, /limpeza-computador/kit/b2.webp?v=3 1000w" sizes="(max-width:759px) 72vw, 520px" width="1000" height="640" loading="lazy" alt="Páginas da Rotina de 10 minutos"><div><span class="tg">Bônus 2</span><h3>Rotina de 10 Minutos</h3><p>Cinco passos para repetir uma vez por mês e um calendário para marcar, para o disco não encher de novo sem você perceber.</p></div></div>
+<div class="bo" style="--k:#1d5fa8"><img src="/limpeza-computador/kit/b3-720.webp?v=3" srcset="/limpeza-computador/kit/b3-720.webp?v=3 720w, /limpeza-computador/kit/b3.webp?v=3 1000w" sizes="(max-width:759px) 72vw, 520px" width="1000" height="640" loading="lazy" alt="Páginas do Mapa do Google cheio"><div><span class="tg">Bônus 3</span><h3>Mapa do Google Cheio</h3><p>Dez fichas para achar o que ocupa espaço no Gmail, no Google Fotos e no Drive, com aviso antes de apagar.</p></div></div>
+<div class="bo" style="--k:#6d3fa9"><img src="/limpeza-computador/kit/b4-720.webp?v=3" srcset="/limpeza-computador/kit/b4-720.webp?v=3 720w, /limpeza-computador/kit/b4.webp?v=3 1000w" sizes="(max-width:759px) 72vw, 520px" width="1000" height="640" loading="lazy" alt="Páginas do Vale consertar ou trocar"><div><span class="tg">Bônus 4</span><h3>Vale Consertar ou Trocar?</h3><p>Um caminho de sim ou não, uma tabela para comparar três orçamentos e 12 perguntas para fazer ao técnico.</p></div></div>
 </div></div></section>
 
 <!-- 9 PLANOS -->
@@ -186,13 +185,13 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 <div class="pc b"><h3>Plano Básico</h3><div class="vl"><small>R$</small> 17,90</div><p class="un">Só o guia, sem os bônus</p>
 <a class="btn buy" data-plan="basico" href="#planos">QUERO SÓ O GUIA</a>
 <ul class="lis"><li>Mapa da Limpeza com 50 fichas</li><li>Windows 10 e 11</li><li>PDF para celular e impressão</li><li>Garantia de 15 dias</li></ul></div>
-<div class="pc top"><span class="fl">Com os 4 bônus</span><h3>Plano Completo</h3><img class="m" src="/limpeza-computador/kit/combo.webp" width="900" height="586" loading="lazy" alt="Mapa da Limpeza do Computador com os 4 bônus"><div class="vl"><small>R$</small> 27,90</div><p class="un">Por R$ 10 a mais, leva os 4 bônus</p>
+<div class="pc top"><span class="fl">Com os 4 bônus</span><h3>Plano Completo</h3><img class="m" src="/limpeza-computador/kit/combo.webp?v=3" width="900" height="586" loading="lazy" alt="Mapa da Limpeza do Computador com os 4 bônus"><div class="vl"><small>R$</small> 27,90</div><p class="un">Por R$ 10 a mais, leva os 4 bônus</p>
 <a class="btn buy" data-plan="completo" href="#planos">QUERO O COMPLETO</a>
 <ul class="lis"><li>Mapa da Limpeza com 50 fichas</li><li>Windows 10 e 11</li><li>Bônus 1: Pode Apagar ou Não Mexa?</li><li>Bônus 2: Rotina de 10 Minutos</li><li>Bônus 3: Mapa do Google Cheio</li><li>Bônus 4: Vale Consertar ou Trocar?</li><li>PDF para celular e impressão</li><li>Garantia de 15 dias</li></ul></div>
 </div></div></section>
 
 <!-- 10 GARANTIA -->
-<section class="cl"><div class="in nar gar"><img src="/limpeza-computador/kit/selo-garantia-15-dias.avif" width="190" height="190" loading="lazy" alt="Garantia de 15 dias"><div><h2>Teste por 15 dias</h2><p>Abra o guia, siga as fichas e veja se serve para você. Se não gostar, peça o reembolso em até 15 dias e devolvemos todo o valor pago.</p></div></div></section>
+<section class="cl"><div class="in nar gar"><img src="/limpeza-computador/kit/selo-garantia-15-dias.avif?v=3" width="190" height="190" loading="lazy" alt="Garantia de 15 dias"><div><h2>Teste por 15 dias</h2><p>Abra o guia, siga as fichas e veja se serve para você. Se não gostar, peça o reembolso em até 15 dias e devolvemos todo o valor pago.</p></div></div></section>
 
 <!-- 11 COMO FUNCIONA -->
 <section class="ps"><div class="in"><h2>Como você recebe</h2>
@@ -225,20 +224,22 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
   var u=CHECKOUT[b.getAttribute('data-plan')];
   if(!u){b.addEventListener('click',function(e){e.preventDefault();av.style.display='block';setTimeout(function(){av.style.display='none'},3500)});return}
   var x=new URL(u);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"].forEach(function(k){if(q.get(k))x.searchParams.set(k,q.get(k))});b.href=x.toString()});
- // Carrossel: passa sozinho em volta contínua; para ao tocar e volta depois
- var t=document.getElementById('trk'),n=t.children.length,pos=0,ult=null,ate=0,toque=false,mouse=false,VEL=matchMedia('(prefers-reduced-motion: reduce)').matches?0:.08;
- [].slice.call(t.children).forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';t.appendChild(c)});
- function volta(){return t.children[n].offsetLeft-t.children[0].offsetLeft}
- function pausa(ms){ate=Math.max(ate,performance.now()+ms)}
- function anda(a){var dt=ult==null?0:Math.min(a-ult,50);ult=a;
-  if(toque||mouse||a<ate)pos=t.scrollLeft;
-  else{var w=volta();pos+=VEL*dt;if(w>0&&pos>=w)pos-=w;t.scrollLeft=pos}
-  requestAnimationFrame(anda)}
- requestAnimationFrame(anda);
- t.addEventListener('touchstart',function(){toque=true},{passive:true});
- ['touchend','touchcancel'].forEach(function(e){t.addEventListener(e,function(){toque=false;pausa(2000)},{passive:true})});
- t.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)mouse=true});t.addEventListener('mouseleave',function(){mouse=false});
- t.addEventListener('wheel',function(){pausa(2000)},{passive:true});
+ // Carrossel: volta contínua feita pela placa de vídeo; toque e arraste param e depois ele segue
+ var t=document.getElementById('trk'),fs=[].slice.call(t.children),n=fs.length,VEL=80,w=0,an=null,vis=false,seg=false,x0=0,t0=0,tm;
+ fs.forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';t.appendChild(c)});
+ if(!t.animate){t.parentNode.style.overflowX='auto';return}
+ function monta(){var nw=t.children[n].offsetLeft-t.children[0].offsetLeft;if(!nw||nw===w)return;var fr=an?(an.currentTime||0)/(w/VEL*1000):0;if(an)an.cancel();w=nw;
+  an=t.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-'+w+'px,0,0)'}],{duration:w/VEL*1000,iterations:Infinity});an.currentTime=(fr%1)*w/VEL*1000;roda()}
+ function roda(){if(!an)return;if(vis&&!seg&&!matchMedia('(prefers-reduced-motion: reduce)').matches)an.play();else an.pause()}
+ monta();addEventListener('resize',monta);
+ function carrega(){[].forEach.call(t.querySelectorAll('img'),function(i){i.loading='eager'})}
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){carrega();o.disconnect()}},{rootMargin:'700px 0px'}).observe(t.parentNode);
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;roda()},{rootMargin:'80px 0px'}).observe(t.parentNode)
+ }else{carrega();vis=true;roda()}
+ t.addEventListener('pointerdown',function(e){if(!an)return;clearTimeout(tm);seg=true;roda();x0=e.clientX;t0=an.currentTime||0;try{t.setPointerCapture(e.pointerId)}catch(_){}});
+ t.addEventListener('pointermove',function(e){if(!seg||x0===null)return;var d=w/VEL*1000;an.currentTime=(((t0-(e.clientX-x0)/VEL*1000)%d)+d)%d});
+ ['pointerup','pointercancel'].forEach(function(k){t.addEventListener(k,function(){x0=null;clearTimeout(tm);tm=setTimeout(function(){seg=false;roda()},1500)})});
 })();
 </script>
 </body>

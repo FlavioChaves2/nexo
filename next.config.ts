@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
         ],
       },
       // O service worker precisa vir sempre fresco, senão o app demora a pegar as atualizações.
+      { source: "/limpeza-computador/kit/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
       // Material dos divulgadores: só abre com o link, e o Google não guarda.
       { source: "/divulgadores-oyikbtkx/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
