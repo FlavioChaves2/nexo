@@ -63,6 +63,7 @@ const nextConfig: NextConfig = {
 { source: "/tabela-tecnico/obrigado/oferta-final", destination: "/tabela-tecnico/obrigado/oferta-final.html" },
 { source: "/tabela-tecnico/obrigado/final", destination: "/tabela-tecnico/obrigado/final.html" },
       { source: "/tabela-pintor", destination: "/tabela-pintor/index.html" },
+      { source: "/limpeza-computador", destination: "/limpeza-computador/index.html" },
       { source: "/ceia-natal", destination: "/ceia-natal/index.html" },
       { source: "/ceia-natal/janeiro", destination: "/ceia-natal/janeiro.html" },
       { source: "/ceia-natal/listas-janeiro", destination: "/ceia-natal/listas-janeiro.html" },
