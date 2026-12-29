@@ -76,6 +76,10 @@ const nextConfig: NextConfig = {
       { source: "/ceia-natal/extra-anonovo-q4m8", destination: "/ceia-natal/extra-anonovo-q4m8/index.html" },
       { source: "/ceia-natal/janeiro-acesso-w5n8", destination: "/ceia-natal/janeiro-acesso-w5n8/index.html" },
       { source: "/ceia-natal/listas-acesso-p3v7", destination: "/ceia-natal/listas-acesso-p3v7/index.html" },
+      { source: "/mx/acceso-tabla-k8v3qm", destination: "/mx/acceso-tabla-k8v3qm/index.html" },
+      { source: "/mx/acceso-planes-r7w2hd", destination: "/mx/acceso-planes-r7w2hd/index.html" },
+      { source: "/mx/acceso-textos-n5c9xt", destination: "/mx/acceso-textos-n5c9xt/index.html" },
+      { source: "/mx/acceso-listas-j3f6bz", destination: "/mx/acceso-listas-j3f6bz/index.html" },
     ], fallback: [] };
   },
   experimental: {
