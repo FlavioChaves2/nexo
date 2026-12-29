@@ -26,7 +26,7 @@ s("https://cdn.utmify.com.br/scripts/pixel/pixel.js")})();
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zd2q8ffefc");
 (function(){try{clarity('set','pagina','limpeza-computador');var q=new URLSearchParams(location.search);['utm_campaign','utm_content'].forEach(function(k){var v=q.get(k);if(v)clarity('set',k,v.split('|')[0])})}catch(e){}
 function ev(n){try{clarity('event',n)}catch(e){}}
-document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('.buy'))ev('clique_checkout');else if(t.closest('summary'))ev('abriu_faq')},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('.buy'))ev('clique_checkout');else if(t.closest('.wa'))ev('clique_whatsapp');else if(t.closest('summary'))ev('abriu_faq')},true);
 document.addEventListener('DOMContentLoaded',function(){var el=document.getElementById('planos');if(!el||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){ev('viu_planos');o.disconnect()}},{threshold:.2});o.observe(el)})})();
 </script>
 <style>
@@ -46,6 +46,7 @@ h1,h2,h3{line-height:1.15;text-wrap:balance}h2{font-size:29px;font-weight:800;te
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px)}
 a:focus-visible,button:focus-visible{outline:4px solid var(--a);outline-offset:3px}
 .nota{text-align:center;font-size:16px;margin-top:16px}.esc .nota{color:#d3e6e8}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;min-height:52px;margin:18px auto 0;padding:10px 16px;border:2px solid var(--gs);border-radius:14px;background:#fff;color:var(--gs);font-weight:700;font-size:16px;line-height:1.25;text-decoration:none}.wa svg{flex:none}.wa:hover{background:#eefaf2}
 /* topo */
 .hero{padding:26px 20px 44px;text-align:center}
 .sel{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.3px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 14px;margin-bottom:14px}
@@ -192,6 +193,7 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 <div class="pl">
 <div class="pc top"><span class="fl">Com os 4 bônus</span><h3>Mapa da Limpeza + 4 bônus</h3><img class="m" src="/limpeza-computador/kit/combo.webp?v=3" width="900" height="586" loading="lazy" alt="Mapa da Limpeza do Computador com os 4 bônus"><div class="vl"><small>R$</small> 27,90</div><p class="un">Você recebe os 5 arquivos em PDF</p>
 <a class="btn buy" data-plan="completo" href="#planos">QUERO APROVEITAR</a>
+<a class="wa" data-wa="oferta" href="https://wa.me/5583993855900?text=Oi!%20Vi%20o%20Mapa%20da%20Limpeza%20do%20Computador%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><span>Ficou com dúvida? Fale comigo no WhatsApp</span></a>
 <ul class="lis"><li>Mapa da Limpeza com 50 fichas</li><li>Windows 10 e 11</li><li>Bônus 1: Pode Apagar ou Não Mexa?</li><li>Bônus 2: Rotina de 10 Minutos</li><li>Bônus 3: Mapa do Google Cheio</li><li>Bônus 4: Vale Consertar ou Trocar?</li><li>PDF para celular e impressão</li><li>Garantia de 15 dias</li></ul></div>
 </div></div></section>
 
@@ -214,7 +216,7 @@ footer{background:#06262c;color:#b9cfd2;font-size:15px;text-align:center;padding
 <details><summary>Preciso instalar algum programa?</summary><p>Não precisa de programa de limpeza. As fichas usam as ferramentas do Windows e do navegador. Para ler o guia, basta um leitor de PDF, que a maioria dos celulares já tem.</p></details>
 <details><summary>O guia vai para a minha casa?</summary><p>Não. É um arquivo digital em PDF, que chega por WhatsApp e e-mail. Você pode imprimir se preferir no papel.</p></details>
 <details><summary>É pagamento único?</summary><p>Sim. Você paga uma vez e pode baixar o arquivo para guardar. Não tem mensalidade.</p></details>
-</div><p style="margin-top:30px"><a class="btn" href="#planos">QUERO O MAPA DA LIMPEZA</a></p></div></section>
+</div><a class="wa" data-wa="duvidas" href="https://wa.me/5583993855900?text=Oi!%20Vi%20o%20Mapa%20da%20Limpeza%20do%20Computador%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg><span>Ficou com dúvida? Fale comigo no WhatsApp</span></a><p style="margin-top:30px"><a class="btn" href="#planos">QUERO O MAPA DA LIMPEZA</a></p></div></section>
 </main>
 
 <footer><p>© 2026 · Todos os direitos reservados · <a href="mailto:contato@nexopoint.com.br">contato@nexopoint.com.br</a></p>
