@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histórias Animadas com IA | Parece Mentira</title>
+<meta name="description" content="O método do Parece Mentira para criar histórias animadas com IA, do roteiro ao vídeo pronto para postar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03cbbd">
+<link rel="icon" href="/historias-animadas/m/mascote.webp">
+<link rel="preload" as="image" href="/historias-animadas/m/botao.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/ttf" href="/historias-animadas/m/archivo-black.ttf" crossorigin>
+<meta property="og:title" content="Histórias Animadas com IA"><meta property="og:description" content="O método do Parece Mentira, do roteiro ao vídeo pronto para postar."><meta property="og:image" content="https://nexopoint.com.br/historias-animadas/m/botao.webp">
+<style>
+@font-face{font-family:"Archivo Black";src:url(/historias-animadas/m/archivo-black.ttf) format("truetype");font-display:swap}
+:root{--tq:#03cbbd;--or:#ff7a33;--gr:#0f4a48;--ink:#1a1616;--cr:#fff6e4;--am:#ffd23f}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cr);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Archivo Black",Arial Black,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;font-weight:400}
+h1{font-size:clamp(34px,6vw,60px)}h2{font-size:clamp(29px,4.4vw,46px)}h3{font-size:20px;line-height:1.2}
+img,video{display:block;max-width:100%}.w{width:min(1080px,100% - 36px);margin:auto}section{padding:64px 0}
+.bt{display:inline-block;background:var(--or);color:var(--ink);font:400 18px/1.2 "Archivo Black",sans-serif;text-decoration:none;text-align:center;padding:19px 26px;border:3px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink)}
+.bt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var(--am);outline-offset:3px}
+.cx{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:22px}
+.hero{background:var(--tq);border-bottom:4px solid var(--ink);padding:18px 0 56px;overflow:hidden}
+.mc{display:flex;align-items:center;gap:10px;font:400 17px "Archivo Black",sans-serif;margin-bottom:24px}.mc img{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);object-fit:cover}
+.hg{display:grid;gap:30px;align-items:center}.hero p{font-size:19px;margin:16px 0 24px;max-width:34em}.hero small{display:block;margin-top:18px;font-size:15px;font-weight:800}
+.tel{position:relative;width:min(250px,66vw);margin:auto;border:9px solid var(--ink);border-radius:32px;overflow:hidden;background:var(--ink);transform:rotate(-3deg)}
+.tel video,.v video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.som{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;border:2px solid var(--ink);background:var(--am);color:var(--ink);font:800 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:99px;padding:11px 15px;cursor:pointer}
+.sub{margin:12px 0 28px;max-width:40em}
+.vs{display:grid;grid-auto-flow:column;grid-auto-columns:min(230px,64vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 18px;margin:0 -18px}
+.v{scroll-snap-align:center}.v>div{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--ink)}.v h3{margin:12px 0 4px;font-size:18px}.v p{font-size:16px}
+.esc{background:var(--gr);color:var(--cr)}.esc .cx{color:var(--ink)}
+.g{display:grid;gap:14px}.g p{font-size:17px;margin-top:6px}
+.ps{list-style:none;padding:0;display:grid;gap:0;counter-reset:p}.ps li{counter-increment:p;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:18px 0;border-top:3px solid var(--ink)}.ps li:before{content:counter(p);font:400 38px/1 "Archivo Black",sans-serif;color:#c94c0e}
+.li{list-style:none;padding:0}.li li{padding:11px 0 11px 32px;position:relative;border-bottom:1px solid #1a161622}.li li:before{content:"✓";position:absolute;left:4px;font-weight:800;color:#0b7d74}.nao li:before{content:"✕";color:#c1300f}
+.of{background:var(--or);border-block:4px solid var(--ink)}.pr{max-width:520px;margin:auto;text-align:center;padding:30px 22px;box-shadow:0 9px 0 var(--ink)}.pr .li{text-align:left;margin:20px 0 0}#pg{margin-top:12px}.vl{font:400 62px/1 "Archivo Black",sans-serif;letter-spacing:-.04em;margin:8px 0 20px}.pr .bt{display:block;background:var(--tq)}.pr small{display:block;margin-top:18px;font-size:15px}
+details{border-bottom:3px solid var(--ink);padding:18px 0}summary{font-weight:800;cursor:pointer}details p{margin-top:10px;max-width:44em}
+.fim{background:var(--tq);border-top:4px solid var(--ink);text-align:center}.fim img{width:130px;height:130px;border-radius:50%;border:4px solid var(--ink);margin:0 auto 20px;object-fit:cover}.fim .bt{margin-top:24px}
+footer{padding:26px 0;font-size:15px;text-align:center}
+.fx{position:fixed;inset:auto 0 0;background:var(--ink);padding:10px 14px calc(12px + env(safe-area-inset-bottom));z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}.fx.on{transform:none;visibility:visible}.fx .bt{display:block;padding:14px;font-size:17px;box-shadow:none}
+.som,summary{touch-action:manipulation}
+@media(max-width:799px){section{padding:48px 0}#oferta{padding-top:30px}.hero{padding:12px 0 34px}.mc{margin-bottom:14px;font-size:16px}.mc img{width:38px;height:38px}h1{font-size:clamp(27px,8.2vw,34px)}.hg{gap:18px}.hero .tel{width:auto;height:min(370px,44svh);aspect-ratio:9/16;border-width:7px;border-radius:26px}.hero .tel video{height:100%}.hero p{font-size:17px;margin:20px 0 0}.hero small{margin-top:10px}.hero .bt,.fim .bt{display:block}.som{padding:13px 16px}.vs{scrollbar-width:none}.vs::-webkit-scrollbar{display:none}.gs{grid-template-columns:1fr 1fr;gap:10px}.gs .cx{padding:14px;border-radius:14px}.gs h3{font-size:16px}.gs p{font-size:15px;line-height:1.4}.sub{margin-bottom:22px}details{padding:0}summary{padding:17px 0}details p{margin:0 0 18px}footer{padding-bottom:96px}}
+@media(max-width:339px){.gs{grid-template-columns:1fr}}
+@media(min-width:800px){.hg{grid-template-columns:1.25fr .75fr;grid-template-rows:auto auto;column-gap:40px}.hg h1{align-self:end}.hg .tel{grid-column:2;grid-row:1/3}.acao{align-self:start}.tel{width:300px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}section{padding:88px 0}body{padding-bottom:0}.fx{display:none}.vs{grid-auto-columns:1fr;grid-auto-flow:column;overflow:visible}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="w"><div class="mc"><img src="/historias-animadas/m/mascote.webp" alt="" width="46" height="46">Parece Mentira</div>
+<div class="hg"><h1>Crie histórias animadas com IA, mesmo sem saber desenhar.</h1>
+<div class="tel"><video src="/historias-animadas/m/botao.mp4" poster="/historias-animadas/m/botao.webp" width="432" height="768" muted loop playsinline autoplay></video><button class="som">Ouvir com som</button></div>
+<div class="acao"><a class="bt" href="#oferta">Quero criar as minhas</a><p>O nosso método em um pacote pronto: 12 guias que você entrega para a sua IA seguir, do roteiro ao vídeo pronto para postar no TikTok, Reels e Shorts.</p><small>Sem programar. Sem mensalidade nossa.</small></div></div></div></header>
+
+<section><div class="w"><h2>Estas histórias saíram do nosso canal</h2><p class="sub">Cenário, personagem, câmera e legenda são desenhados por código que a IA escreve. A voz é feita com IA. Toque para ouvir.</p>
+<div class="vs">
+<article class="v"><div><video data-src="/historias-animadas/m/ratos.mp4" data-poster="/historias-animadas/m/ratos.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Ratos do Rio</h3><p>O governo pagava por rato morto. Teve gente que virou criador.</p></article>
+<article class="v"><div><video data-src="/historias-animadas/m/lagosta.mp4" data-poster="/historias-animadas/m/lagosta.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Guerra da Lagosta</h3><p>Brasil e França mandaram navios de guerra. Por causa de lagosta.</p></article>
+<article class="v"><div><video data-src="/historias-animadas/m/torre.mp4" data-poster="/historias-animadas/m/torre.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Vende-se a Torre Eiffel</h3><p>Um golpista vendeu a torre como sucata.</p></article>
+<article class="v"><div><video data-src="/historias-animadas/m/nico.mp4" data-poster="/historias-animadas/m/nico.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Nico pelo Mundo</h3><p>Uma série com o mesmo personagem viajando de cidade em cidade.</p></article>
+</div></div></section>
+
+<section class="esc"><div class="w"><h2>Você dirige. A IA faz o trabalho pesado.</h2><p class="sub">Você não escreve código e não desenha. Seu trabalho é escolher a história, olhar o que a IA fez e dizer o que mudar.</p>
+<div class="g g3"><div class="cx"><h3>O rosto não muda</h3><p>O personagem é desenhado por código. Fica igual em todas as cenas e em todos os vídeos.</p></div>
+<div class="cx"><h3>Dá para corrigir só um pedaço</h3><p>Não gostou de uma cena? Você pede a mudança e refaz só ela.</p></div>
+<div class="cx"><h3>Vira uma série</h3><p>Você guarda personagem e cenário e usa de novo no próximo episódio.</p></div></div></div></section>
+
+<section><div class="w"><h2>Os 12 guias do pacote</h2><p class="sub">Cada guia é um arquivo em português. Você entrega para a sua IA e ela sabe o que fazer naquela etapa.</p>
+<div class="g g3 gs">
+<div class="cx"><h3>Achar a história</h3><p>Casos reais e absurdos, com a fonte conferida.</p></div><div class="cx"><h3>Gancho</h3><p>A imagem estranha do primeiro segundo.</p></div><div class="cx"><h3>Roteiro curto</h3><p>Começo, virada e final em cerca de 40 segundos.</p></div>
+<div class="cx"><h3>Personagem</h3><p>Cor, roupa e expressão fáceis de reconhecer.</p></div><div class="cx"><h3>Cenário</h3><p>Um lugar com frente, meio e fundo.</p></div><div class="cx"><h3>Câmera</h3><p>Ela se move e chega na palavra importante.</p></div>
+<div class="cx"><h3>Voz</h3><p>Narração com IA ou com a sua própria voz.</p></div><div class="cx"><h3>Som e efeitos</h3><p>Barulho certo na hora da ação e da piada.</p></div><div class="cx"><h3>Legenda</h3><p>Palavra por palavra, no tempo da fala.</p></div>
+<div class="cx"><h3>Trocas de cena</h3><p>Um objeto passa na frente e leva para o próximo lugar.</p></div><div class="cx"><h3>Revisão</h3><p>O que olhar antes de gastar tempo no vídeo final.</p></div><div class="cx"><h3>Série e postagem</h3><p>Como repetir o personagem e manter uma fila de temas.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w g g2" style="gap:36px"><div><h2>Como funciona</h2></div><ol class="ps">
+<li><div><h3>Prepare o computador</h3><p>O guia de instalação mostra o que baixar. A IA ajuda em cada passo.</p></div></li>
+<li><div><h3>Conte a história</h3><p>A IA escreve o roteiro e espera você aprovar.</p></div></li>
+<li><div><h3>Veja a prova</h3><p>Você olha as cenas em imagem e pede os ajustes.</p></div></li>
+<li><div><h3>Gere e poste</h3><p>O vídeo sai em pé, com som e legenda.</p></div></li></ol></div></section>
+
+<section class="of" id="oferta"><div class="w"><div class="cx pr"><h2>Histórias Animadas com IA</h2><p id="pg">Pagamento único</p><div class="vl">R$ 27,90</div><a class="bt" id="comprar" href="#oferta">Quero o pacote</a><small id="nota">Pix ou cartão. Garantia de 7 dias.</small><ul class="li">
+<li>12 guias para a sua IA seguir</li><li>Guia do primeiro vídeo em PDF</li><li>Bônus: 30 ideias de histórias reais, com fonte</li><li>Bônus: checklist para prender a atenção</li><li>Bônus: calendário de 30 dias de postagem</li></ul></div></div></section>
+
+<section><div class="w g g2" style="gap:36px"><div><h2>É para você se</h2><ul class="li" style="margin-top:16px"><li>Quer um canal de histórias animadas com estilo próprio</li><li>Tem computador e aceita instalar programas</li><li>Usa, ou topa assinar, uma IA que trabalha no computador</li><li>Tem paciência para olhar e pedir ajustes</li></ul></div>
+<div><h2>Não é para você se</h2><ul class="li nao" style="margin-top:16px"><li>Só tem celular</li><li>Quer apertar um botão e receber o vídeo pronto</li><li>Espera promessa de seguidores ou de dinheiro</li></ul></div></div></section>
+
+<section style="padding-top:0"><div class="w"><h2>Perguntas frequentes</h2>
+<details><summary>Preciso saber programar ou desenhar?</summary><p>Não. A IA escreve o código que desenha a cena. Você descreve, aprova e pede mudanças.</p></details>
+<details><summary>O que mais eu preciso pagar?</summary><p>A assinatura da IA que trabalha no seu computador, como o Claude Code. Ela é cobrada pela empresa dela, não por nós. A voz com IA pode ter custo, mas você também pode gravar a sua.</p></details>
+<details><summary>O programa que gera a animação vem no pacote?</summary><p>Não. Ele é gratuito, feito por outro autor, e você baixa direto da página dele. O guia mostra como. O nosso pacote é o método: roteiro, personagem, câmera, som, revisão e série.</p></details>
+<details><summary>Funciona no celular?</summary><p>Para ler, sim. Para criar os vídeos, você precisa de um computador.</p></details>
+<details><summary>Quanto tempo demora um vídeo?</summary><p>Depende do computador e da história. Um computador simples pode levar várias horas para gerar. O guia ensina a versão leve, que é a que usamos.</p></details>
+<details><summary>Vocês garantem visualizações?</summary><p>Não. O pacote ajuda a produzir. O resultado depende das suas histórias e da sua constância.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta.</p></details></div></section>
+
+<section class="fim"><div class="w"><img src="/historias-animadas/m/mascote.webp" alt="Mascote do Parece Mentira contando um segredo" width="130" height="130" loading="lazy"><h2>Qual história você vai contar primeiro?</h2><a class="bt" href="#oferta">Quero criar as minhas histórias</a></div></section>
+<footer><a href="https://www.instagram.com/parece_mentira.tv/" style="color:inherit">@parece_mentira.tv</a></footer><div class="fx"><a class="bt" href="#oferta">Quero o pacote</a></div>
+<script>
+const CHECKOUT=""; // colar aqui o link do checkout; vazio = "abre em breve"
+const c=document.getElementById("comprar");
+if(CHECKOUT){const u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));c.href=u}
+else{c.href="https://www.instagram.com/parece_mentira.tv/";c.textContent="Acompanhar no Instagram";document.getElementById("nota").textContent="O pacote ainda não está à venda. Vamos avisar no Instagram quando abrir."}
+const vs=[...document.querySelectorAll("video")],n=navigator.connection,calmo=matchMedia("(prefers-reduced-motion:reduce)").matches||!!(n&&n.saveData);
+const capa=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.poster=x.target.dataset.poster;capa.unobserve(x.target)}}),{rootMargin:"500px"});
+const io=new IntersectionObserver(e=>e.forEach(x=>{const v=x.target;if(x.isIntersecting){if(calmo&&v.muted)return;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
+vs.forEach(v=>{if(v.dataset.poster)capa.observe(v);if(calmo){v.autoplay=false;v.pause()}io.observe(v)});
+document.querySelectorAll(".som").forEach(b=>b.onclick=()=>{const v=b.parentNode.querySelector("video"),liga=v.muted;vs.forEach(o=>{o.muted=true;o.parentNode.querySelector(".som").textContent="Ouvir com som"});if(liga){if(!v.src)v.src=v.dataset.src;v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.textContent="Tirar o som"}});
+// barra de baixo: some no topo, na oferta e no final, onde ja existe botao
+const fx=document.querySelector(".fx"),na=new Set(),bo=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?na.add(x.target):na.delete(x.target));fx.classList.toggle("on",!na.size)});
+document.querySelectorAll(".hero,#oferta,.fim").forEach(x=>bo.observe(x));
+</script></body></html>
