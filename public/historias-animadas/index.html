@@ -38,7 +38,7 @@ img,video{display:block;max-width:100%}.w{width:min(1080px,100% - 36px);margin:a
 .of{background:var(--or);border-block:4px solid var(--ink)}.pr{max-width:520px;margin:auto;text-align:center;padding:30px 22px;box-shadow:0 9px 0 var(--ink)}.pr .li{text-align:left;margin:20px 0 0}#pg{margin-top:12px}.vl{font:400 62px/1 "Archivo Black",sans-serif;letter-spacing:-.04em;margin:8px 0 20px}.pr .bt{display:block;background:var(--tq)}.pr small{display:block;margin-top:18px;font-size:15px}
 details{border-bottom:3px solid var(--ink);padding:18px 0}summary{font-weight:800;cursor:pointer}details p{margin-top:10px;max-width:44em}
 .fim{background:var(--tq);border-top:4px solid var(--ink);text-align:center}.fim img{width:130px;height:130px;border-radius:50%;border:4px solid var(--ink);margin:0 auto 20px;object-fit:cover}.fim .bt{margin-top:24px}
-footer{padding:26px 0;font-size:15px;text-align:center}
+footer{padding:40px 0;font-size:16px;text-align:center;background:var(--ink);color:var(--cr)}.fm{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:10px;font-family:"Archivo Black",Arial Black,sans-serif;font-size:20px}.fm b{font-weight:400}.fm img{width:48px;height:48px;border-radius:50%}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin:14px 0 20px}footer nav a{color:var(--am);padding:10px 0}.av{border-top:1px solid #fff6e433;padding-top:18px;font-size:14px;color:#fff6e4c9}.av p+p{margin-top:6px}
 .fx{position:fixed;inset:auto 0 0;background:var(--ink);padding:10px 14px calc(12px + env(safe-area-inset-bottom));z-index:9;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}.fx.on{transform:none;visibility:visible}.fx .bt{display:block;padding:14px;font-size:17px;box-shadow:none}
 .som,summary{touch-action:manipulation}
 @media(max-width:799px){section{padding:48px 0}#oferta{padding-top:30px}.hero{padding:12px 0 34px}.mc{margin-bottom:14px;font-size:16px}.mc img{width:38px;height:38px}h1{font-size:clamp(27px,8.2vw,34px)}.hg{gap:18px}.hero .tel{width:auto;height:min(270px,36svh);aspect-ratio:9/16;border-width:6px;border-radius:22px}.hero .tel video{height:100%}.hero p{font-size:17px;margin:20px 0 0}.hero small{margin-top:10px}.hero .bt,.fim .bt{display:block}.som{padding:13px 16px}.hero .som{font-size:13px;padding:12px;bottom:9px}.vs{scrollbar-width:none}.vs::-webkit-scrollbar{display:none}.gs{grid-template-columns:1fr 1fr;gap:10px}.gs .cx{padding:14px;border-radius:14px}.gs h3{font-size:16px}.gs p{font-size:15px;line-height:1.4}.sub{margin-bottom:22px}details{padding:0}summary{padding:17px 0}details p{margin:0 0 18px}footer{padding-bottom:96px}}
@@ -99,7 +99,11 @@ footer{padding:26px 0;font-size:15px;text-align:center}
 <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta.</p></details></div></section>
 
 <section class="fim"><div class="w"><img src="/historias-animadas/m/mascote.webp" alt="Mascote do Parece Mentira contando um segredo" width="130" height="130" loading="lazy"><h2>Qual história você vai contar primeiro?</h2><a class="bt" href="#oferta">Quero criar as minhas histórias</a></div></section>
-<footer><a href="https://www.instagram.com/parece_mentira.tv/" style="color:inherit">@parece_mentira.tv</a></footer><div class="fx"><a class="bt" href="#oferta">Quero saber do lançamento</a></div>
+<footer><div class="w"><div class="fm"><img src="/historias-animadas/m/mascote.webp" width="48" height="48" loading="lazy" alt=""><b>Parece Mentira</b></div>
+<p>Histórias reais que parecem mentira, animadas com IA.</p>
+<nav aria-label="Contato"><a href="https://www.instagram.com/parece_mentira.tv/">Instagram: @parece_mentira.tv</a><a href="mailto:contato@nexopoint.com.br">contato@nexopoint.com.br</a></nav>
+<div class="av"><p>Produto digital. Não garantimos visualizações, seguidores ou ganhos.</p><p>Este site não tem vínculo com Instagram, TikTok, YouTube, Anthropic ou outras empresas citadas.</p><p>© 2026 Parece Mentira. Todos os direitos reservados.</p></div></div></footer>
+<div class="fx"><a class="bt" href="#oferta">Quero saber do lançamento</a></div>
 <script>
 const LISTA=""; // colar aqui o link do canal ou da comunidade
 if(LISTA){const l=document.getElementById("lista");l.href=LISTA;l.textContent="Entrar na lista de lançamento"}
