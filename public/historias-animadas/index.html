@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#03cbbd">
 <link rel="icon" href="/historias-animadas/m/mascote.webp">
-<link rel="preload" as="image" href="/historias-animadas/m/botao.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/historias-animadas/m/botao-capa.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/ttf" href="/historias-animadas/m/archivo-black.ttf" crossorigin>
 <meta property="og:title" content="Histórias Animadas com IA"><meta property="og:description" content="O método do Parece Mentira, do roteiro ao vídeo pronto para postar."><meta property="og:image" content="https://nexopoint.com.br/historias-animadas/m/botao.webp">
 <style>
@@ -23,8 +23,9 @@ img,video{display:block;max-width:100%}.w{width:min(1080px,100% - 36px);margin:a
 .mc{display:flex;align-items:center;gap:10px;font:400 17px "Archivo Black",sans-serif;margin-bottom:24px}.mc img{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);object-fit:cover}
 .hg{display:grid;gap:30px;align-items:center}.hero p{font-size:19px;margin:16px 0 24px;max-width:34em}.hero small{display:block;margin-top:18px;font-size:15px;font-weight:800}
 .tel{position:relative;width:min(250px,66vw);margin:auto;border:9px solid var(--ink);border-radius:32px;overflow:hidden;background:var(--ink);transform:rotate(-3deg)}
-.tel video,.v video{width:100%;aspect-ratio:9/16;object-fit:cover}
-.som{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;border:2px solid var(--ink);background:var(--am);color:var(--ink);font:800 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:99px;padding:11px 15px;cursor:pointer}
+.tel video,.v video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;transition:opacity .2s}.anda .capa{opacity:0;pointer-events:none}
+.som{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;border:2px solid var(--ink);background:var(--am);color:var(--ink);font:800 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:99px;padding:11px 15px;cursor:pointer}
 .sub{margin:12px 0 28px;max-width:40em}
 .vs{display:grid;grid-auto-flow:column;grid-auto-columns:min(230px,64vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 18px;margin:0 -18px}
 .v{scroll-snap-align:center}.v>div{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--ink)}.v h3{margin:12px 0 4px;font-size:18px}.v p{font-size:16px}
@@ -32,8 +33,8 @@ img,video{display:block;max-width:100%}.w{width:min(1080px,100% - 36px);margin:a
 .g{display:grid;gap:14px}.g p{font-size:17px;margin-top:6px}
 .ps{list-style:none;padding:0;display:grid;gap:0;counter-reset:p}.ps li{counter-increment:p;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:18px 0;border-top:3px solid var(--ink)}.ps li:before{content:counter(p);font:400 38px/1 "Archivo Black",sans-serif;color:#c94c0e}
 .li{list-style:none;padding:0}.li li{padding:11px 0 11px 32px;position:relative;border-bottom:1px solid #1a161622}.li li:before{content:"✓";position:absolute;left:4px;font-weight:800;color:#0b7d74}.nao li:before{content:"✕";color:#c1300f}
-.mk{width:min(720px,100%);height:auto;margin:0 auto 26px}.rl{overflow:hidden;padding:4px 0 10px}.rl div{display:flex;gap:14px;width:max-content;animation:rl 60s linear infinite}.rl img{width:min(230px,58vw);height:auto;border:3px solid var(--ink);border-radius:12px;background:#fff}@keyframes rl{to{transform:translateX(calc(-50% - 7px))}}
-.bn{display:grid;gap:14px}.bn article{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}.bn img{width:92px;height:auto;border:2px solid var(--ink);border-radius:8px}.bn p{margin-top:4px;font-size:16px}@media(min-width:800px){.bn{grid-template-columns:1fr 1fr}.rl img{width:260px}}@media(prefers-reduced-motion:reduce){.rl{overflow-x:auto}.rl div{animation:none}}
+.mk{width:min(720px,100%);height:auto;margin:0 auto 26px}
+.bn{display:grid;gap:14px}.bn article{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}.bn img{width:92px;height:auto;border:2px solid var(--ink);border-radius:8px}.bn p{margin-top:4px;font-size:16px}@media(min-width:800px){.bn{grid-template-columns:1fr 1fr}}
 .of{background:var(--or);border-block:4px solid var(--ink)}.pr{max-width:520px;margin:auto;text-align:center;padding:30px 22px;box-shadow:0 9px 0 var(--ink)}.pr .li{text-align:left;margin:20px 0 0}#pg{margin-top:12px}.vl{font:400 62px/1 "Archivo Black",sans-serif;letter-spacing:-.04em;margin:8px 0 20px}.pr .bt{display:block;background:var(--tq)}.pr small{display:block;margin-top:18px;font-size:15px}
 details{border-bottom:3px solid var(--ink);padding:18px 0}summary{font-weight:800;cursor:pointer}details p{margin-top:10px;max-width:44em}
 .fim{background:var(--tq);border-top:4px solid var(--ink);text-align:center}.fim img{width:130px;height:130px;border-radius:50%;border:4px solid var(--ink);margin:0 auto 20px;object-fit:cover}.fim .bt{margin-top:24px}
@@ -47,15 +48,15 @@ footer{padding:26px 0;font-size:15px;text-align:center}
 </style></head><body>
 <header class="hero"><div class="w"><div class="mc"><img src="/historias-animadas/m/mascote.webp" alt="" width="46" height="46">Parece Mentira</div>
 <div class="hg"><h1>Crie histórias animadas com IA, mesmo sem saber desenhar.</h1>
-<div class="tel"><video src="/historias-animadas/m/botao.mp4" poster="/historias-animadas/m/botao.webp" width="432" height="768" muted loop playsinline autoplay></video><button class="som">Ouvir com som</button></div>
+<div class="tel"><video data-k="botao" width="540" height="960" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video><img class="capa" src="/historias-animadas/m/botao-capa.webp" width="540" height="960" alt="" fetchpriority="high"><button class="som">Ouvir com som</button></div>
 <div class="acao"><a class="bt" href="#oferta">Quero criar as minhas</a><p>O nosso método em um pacote pronto: 12 guias que você entrega para a sua IA seguir, do roteiro ao vídeo pronto para postar no TikTok, Reels e Shorts.</p><small>Sem programar. No computador ou pelo celular, usando a nuvem.</small></div></div></div></header>
 
 <section><div class="w"><h2>Estas histórias saíram do nosso canal</h2><p class="sub">Cenário, personagem, câmera e legenda são desenhados por código que a IA escreve. A voz é feita com IA. Toque para ouvir.</p>
 <div class="vs">
-<article class="v"><div><video data-src="/historias-animadas/m/ratos.mp4" data-poster="/historias-animadas/m/ratos.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Ratos do Rio</h3><p>O governo pagava por rato morto. Teve gente que virou criador.</p></article>
-<article class="v"><div><video data-src="/historias-animadas/m/lagosta.mp4" data-poster="/historias-animadas/m/lagosta.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Guerra da Lagosta</h3><p>Brasil e França mandaram navios de guerra. Por causa de lagosta.</p></article>
-<article class="v"><div><video data-src="/historias-animadas/m/torre.mp4" data-poster="/historias-animadas/m/torre.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Vende-se a Torre Eiffel</h3><p>Um golpista vendeu a torre como sucata.</p></article>
-<article class="v"><div><video data-src="/historias-animadas/m/nico.mp4" data-poster="/historias-animadas/m/nico.webp" muted loop playsinline preload="none"></video><button class="som">Ouvir com som</button></div><h3>Nico pelo Mundo</h3><p>Uma série com o mesmo personagem viajando de cidade em cidade.</p></article>
+<article class="v"><div><video data-k="ratos" width="540" height="960" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video><img class="capa" src="/historias-animadas/m/ratos-capa.webp" width="540" height="960" alt="" loading="lazy"><button class="som">Ouvir com som</button></div><h3>Ratos do Rio</h3><p>O governo pagava por rato morto. Teve gente que virou criador.</p></article>
+<article class="v"><div><video data-k="lagosta" width="540" height="960" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video><img class="capa" src="/historias-animadas/m/lagosta-capa.webp" width="540" height="960" alt="" loading="lazy"><button class="som">Ouvir com som</button></div><h3>Guerra da Lagosta</h3><p>Brasil e França mandaram navios de guerra. Por causa de lagosta.</p></article>
+<article class="v"><div><video data-k="torre" width="540" height="960" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video><img class="capa" src="/historias-animadas/m/torre-capa.webp" width="540" height="960" alt="" loading="lazy"><button class="som">Ouvir com som</button></div><h3>Vende-se a Torre Eiffel</h3><p>Um golpista vendeu a torre como sucata.</p></article>
+<article class="v"><div><video data-k="nico" width="540" height="960" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video><img class="capa" src="/historias-animadas/m/nico-capa.webp" width="540" height="960" alt="" loading="lazy"><button class="som">Ouvir com som</button></div><h3>Nico pelo Mundo</h3><p>Uma série com o mesmo personagem viajando de cidade em cidade.</p></article>
 </div></div></section>
 
 <section class="esc"><div class="w"><h2>Você dirige. A IA faz o trabalho pesado.</h2><p class="sub">Você não escreve código e não desenha. Seu trabalho é escolher a história, olhar o que a IA fez e dizer o que mudar.</p>
@@ -79,7 +80,6 @@ footer{padding:26px 0;font-size:15px;text-align:center}
 <li><div><h3>Gere e poste</h3><p>O vídeo sai em pé, com som e legenda.</p></div></li></ol></div></section>
 
 <section style="padding-top:0"><div class="w"><h2>Tudo que vem no pacote</h2><p class="sub">Os 12 guias, o Guia do Primeiro Vídeo e 4 bônus. São estes os arquivos que você baixa.</p><img class="mk" src="/historias-animadas/m/mockup.webp" width="900" height="462" loading="lazy" alt="Capas do guia do primeiro vídeo, dos 12 guias e dos 4 bônus"></div>
-<div class="rl" role="img" aria-label="Páginas de dentro do material passando"><div><img src="/historias-animadas/m/pg1.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg2.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg3.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg4.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg5.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg6.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg7.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg8.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg9.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg10.webp" width="440" height="624" loading="lazy" alt="Página do material"><img src="/historias-animadas/m/pg1.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg2.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg3.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg4.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg5.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg6.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg7.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg8.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg9.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"><img src="/historias-animadas/m/pg10.webp" width="440" height="624" loading="lazy" alt="" aria-hidden="true"></div></div>
 <div class="w" style="margin-top:44px"><h2 style="margin-bottom:22px">4 bônus que vêm junto</h2><div class="bn"><article class="cx"><img src="/historias-animadas/m/capa-b1.webp" width="300" height="426" loading="lazy" alt=""><div><h3>30 histórias reais</h3><p>Com a virada, a primeira imagem e o link da fonte de cada uma.</p></div></article><article class="cx"><img src="/historias-animadas/m/capa-b2.webp" width="300" height="426" loading="lazy" alt=""><div><h3>Checklist de atenção</h3><p>34 itens para conferir antes de gravar, gerar e postar.</p></div></article><article class="cx"><img src="/historias-animadas/m/capa-b3.webp" width="300" height="426" loading="lazy" alt=""><div><h3>Calendário de 30 dias</h3><p>O que fazer e o que postar em cada dia, com 8 vídeos no mês.</p></div></article><article class="cx"><img src="/historias-animadas/m/capa-b4.webp" width="300" height="426" loading="lazy" alt=""><div><h3>40 pedidos prontos</h3><p>Frases para copiar quando a cena, a voz ou a câmera não ficarem boas.</p></div></article></div></div></section>
 
 <section class="of" id="oferta"><div class="w"><div class="cx pr"><h2>Histórias Animadas com IA</h2><p id="pg"><b>Lançamento em breve</b></p><p style="margin:8px 0 20px">O pacote é pago, em pagamento único. O valor sai no dia do lançamento.</p><a class="bt" id="lista" href="https://www.instagram.com/parece_mentira.tv/">Seguir e saber do lançamento</a><small>Quem acompanha o canal fica sabendo primeiro.</small><ul class="li">
@@ -103,11 +103,22 @@ footer{padding:26px 0;font-size:15px;text-align:center}
 <script>
 const LISTA=""; // colar aqui o link do canal ou da comunidade
 if(LISTA){const l=document.getElementById("lista");l.href=LISTA;l.textContent="Entrar na lista de lançamento"}
-const vs=[...document.querySelectorAll("video")],n=navigator.connection,calmo=matchMedia("(prefers-reduced-motion:reduce)").matches||!!(n&&n.saveData);
-const capa=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.poster=x.target.dataset.poster;capa.unobserve(x.target)}}),{rootMargin:"500px"});
-const io=new IntersectionObserver(e=>e.forEach(x=>{const v=x.target;if(x.isIntersecting){if(calmo&&v.muted)return;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
-vs.forEach(v=>{if(v.dataset.poster)capa.observe(v);if(calmo){v.autoplay=false;v.pause()}io.observe(v)});
-document.querySelectorAll(".som").forEach(b=>b.onclick=()=>{const v=b.parentNode.querySelector("video"),liga=v.muted;vs.forEach(o=>{o.muted=true;o.parentNode.querySelector(".som").textContent="Ouvir com som"});if(liga){if(!v.src)v.src=v.dataset.src;v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.textContent="Tirar o som"}});
+// A capa fica por cima ate o video andar de verdade: o iPhone mostra preto enquanto carrega.
+const M="/historias-animadas/m/",vs=[...document.querySelectorAll("video")],n=navigator.connection,calmo=matchMedia("(prefers-reduced-motion:reduce)").matches||!!(n&&n.saveData);
+const cx=v=>v.parentNode,bt=v=>cx(v).querySelector(".som"),naTela=new Map(),um=matchMedia("(max-width:799px)").matches;
+const carrega=(v,t)=>{if(v.dataset.t===t)return;v.dataset.t=t;cx(v).classList.remove("anda");v.preload="auto";v.src=M+v.dataset.k+"-"+t+".mp4"};
+const toca=v=>{if(um)vs.forEach(o=>{if(o!==v)o.pause()});const p=v.play();if(p)p.catch(()=>{})};
+const mudo=v=>{v.muted=true;bt(v).textContent="Ouvir com som"};
+vs.forEach(v=>{v.muted=true;
+  v.addEventListener("timeupdate",()=>{if(v.currentTime>.05&&!v.paused)cx(v).classList.add("anda")});
+  cx(v).querySelector(".capa").onclick=()=>{carrega(v,v.dataset.t||"mudo");toca(v)};
+  bt(v).onclick=()=>{const liga=v.muted;vs.forEach(mudo);if(liga){carrega(v,"som");v.muted=false;v.currentTime=0;bt(v).textContent="Tirar o som"}toca(v)}});
+// carrega um pouco antes de aparecer; toca so o que estiver mais visivel
+const perto=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!calmo)carrega(x.target,x.target.dataset.t||"mudo");perto.unobserve(x.target)}}),{rootMargin:"300px 150px"});
+const escolhe=()=>{const v=[...naTela].sort((a,b)=>b[1]-a[1])[0];vs.forEach(o=>{if(!naTela.has(o)){o.pause();if(!o.muted)mudo(o)}});if(!v)return;const som=[...naTela.keys()].find(o=>!o.muted),q=som||v[0];if(calmo&&q.muted)return;(um?[q]:[...naTela.keys()]).forEach(o=>{if(o.paused){carrega(o,o.dataset.t||"mudo");toca(o)}})};
+const io=new IntersectionObserver(e=>{e.forEach(x=>x.intersectionRatio>=.55?naTela.set(x.target,x.intersectionRatio):naTela.delete(x.target));escolhe()},{threshold:[0,.55,.8,1]});
+vs.forEach(v=>{perto.observe(v);io.observe(v)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)escolhe()});
 // barra de baixo: some no topo, na oferta e no final, onde ja existe botao
 const fx=document.querySelector(".fx"),na=new Set(),bo=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?na.add(x.target):na.delete(x.target));fx.classList.toggle("on",!na.size)});
 document.querySelectorAll(".hero,#oferta,.fim").forEach(x=>bo.observe(x));
