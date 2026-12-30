@@ -119,6 +119,11 @@ const escolhe=()=>{const v=[...naTela].sort((a,b)=>b[1]-a[1])[0];vs.forEach(o=>{
 const io=new IntersectionObserver(e=>{e.forEach(x=>x.intersectionRatio>=.55?naTela.set(x.target,x.intersectionRatio):naTela.delete(x.target));escolhe()},{threshold:[0,.55,.8,1]});
 vs.forEach(v=>{perto.observe(v);io.observe(v)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)escolhe()});
+// se o navegador recusar ou a rede falhar, tenta de novo: ao carregar, ao voltar, ao tocar na tela
+vs.forEach(v=>{v.addEventListener("canplay",()=>{if(v.paused&&naTela.has(v))escolhe()});
+  v.addEventListener("error",()=>{const k=+(v.dataset.f||0);if(k>2)return;v.dataset.f=k+1;setTimeout(()=>{const t=v.dataset.t;v.dataset.t="";carrega(v,t);escolhe()},1500)})});
+addEventListener("pageshow",escolhe);["touchend","click"].forEach(e=>document.addEventListener(e,x=>{if(!x.target.closest(".som,.capa"))escolhe()},{passive:true}));
+let vz=0;const rep=setInterval(()=>{escolhe();if(++vz>9)clearInterval(rep)},1000);
 // barra de baixo: some no topo, na oferta e no final, onde ja existe botao
 const fx=document.querySelector(".fx"),na=new Set(),bo=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?na.add(x.target):na.delete(x.target));fx.classList.toggle("on",!na.size)});
 document.querySelectorAll(".hero,#oferta,.fim").forEach(x=>bo.observe(x));
